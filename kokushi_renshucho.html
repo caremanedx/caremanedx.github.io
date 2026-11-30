@@ -19,6 +19,7 @@
 --org:light-dark(#c95a17,#f39a5b);--orgBg:light-dark(#fcefe4,#3a291d);--ng:light-dark(#c4362c,#ff8f86);--ngBg:light-dark(#fbebe9,#3b2121)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.95 "BIZ UDPGothic","Hiragino Sans","Meiryo",sans-serif;overflow-x:clip}
 html.big body{font-size:20px}
 html.nofuri body{line-height:1.75}
@@ -117,6 +118,51 @@ h2.sec{font-size:1.25em;margin:32px 0 10px}
 .mk{flex:none;width:1.6em;font-weight:700;font-size:1.2em;color:var(--navy)}
 .rlist .x .mk{color:var(--ng)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:.9em;max-width:90vw;z-index:9}
+
+.steps{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;counter-reset:s}
+.steps li{position:relative;background:var(--bg);border-radius:12px;padding:8px 6px 6px;text-align:center;font-size:.78em;line-height:1.5}
+.steps li b{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 4px;border-radius:50%;background:var(--navy);color:light-dark(#fff,#0f1622);font-family:"Zen Maru Gothic",sans-serif;font-size:1.15em}
+.steps li:nth-child(4) b,.steps li:nth-child(5) b{background:var(--org)}
+.blk{margin-top:18px}
+.blk h2.sec{margin:0 0 10px}
+.newset{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.newset label{display:grid;gap:2px;font-size:.85em;color:var(--sub)}
+.newset select{font:inherit;font-size:16px;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--paper);color:var(--ink)}
+.newset .btn{grid-column:1/-1}
+.set{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--bg)}
+.sethd{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700}
+.sethd small{font-weight:400;color:var(--sub)}
+.mini{list-style:none;display:flex;gap:6px;margin:8px 0;padding:0}
+.mini li{flex:1;text-align:center;font-size:.75em;border-radius:999px;padding:2px 0;background:var(--line);color:var(--sub)}
+.mini li.done{background:var(--navyBg);color:var(--navy)}
+.mini li.now{background:var(--navy);color:light-dark(#fff,#0f1622);font-weight:700}
+.setmsg{margin:0 0 8px;font-size:.9em}
+.setbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.setbtns .btn{flex:1;min-width:180px}
+.empty{color:var(--sub);font-size:.92em;margin:0}
+.stats.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.today{margin:0 0 12px;font-size:.92em}
+.free summary{cursor:pointer;font-weight:700;font-family:"Zen Maru Gothic",sans-serif;font-size:1.1em;list-style-position:outside;min-height:44px;display:list-item}
+.free[open] summary{margin-bottom:6px}
+h3.sub{font-size:1.05em;margin:18px 0 8px}
+.modebar{margin:0 0 10px;padding:8px 14px;border-radius:12px;background:var(--navy);color:light-dark(#fff,#0f1622);font-weight:700;font-size:.92em}
+.modebar.o{background:var(--org)}
+.nav2{display:flex;gap:10px;flex-wrap:wrap}
+.nav2 .btn{flex:1;min-width:150px}
+.rstep{background:var(--navyBg);border-radius:12px;padding:10px 14px;margin:8px 0}
+.ntitle{font-size:1.3em;margin:4px 0 4px}
+.nlead{color:var(--sub);font-size:.9em;margin:0 0 12px}
+.nitem{margin-bottom:12px}
+.nitem .meta{font-size:.82em;color:var(--sub);margin:0}
+.nitem .nq{margin:4px 0;white-space:pre-line}
+.nitem .na{font-weight:700;color:var(--navy);margin:4px 0}
+.nitem details{margin:6px 0;font-size:.92em}
+.nitem summary{cursor:pointer;color:var(--navy);min-height:36px}
+.nitem textarea{width:100%;font:inherit;font-size:16px;line-height:1.6;min-height:70px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--paper);color:var(--ink);resize:vertical}
+.nitem .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.memo.show{background:var(--orgBg);border-radius:10px;padding:8px 12px;white-space:pre-wrap;margin-top:8px}
+.plainc .ch{cursor:default}
+@media(max-width:600px){.steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.steps li{font-size:.68em;padding:6px 2px}.steps li b{width:26px;height:26px}.newset{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.starts{grid-template-columns:minmax(0,1fr)}.sb{grid-template-columns:minmax(0,1fr) 3.4em}.sb .meter{grid-column:1/-1;grid-row:2}.stamp{width:80px;height:80px;top:-12px;right:10px;font-size:.78em}.expcard .ans{padding-right:88px}}
 </style>
 </head>
@@ -135,6 +181,40 @@ h2.sec{font-size:1.25em;margin:32px 0 10px}
     <h1 class="f">今日{きょう}も1問{もん}から</h1>
     <div class="kai" role="group" aria-label="試験の回"><button data-kai="38" class="f">第{だい}38回{かい}</button><button data-kai="37" class="f">第{だい}37回{かい}</button><button data-kai="36" class="f">第{だい}36回{かい}</button></div>
     <p id="heroText"></p>
+    <ol class="steps">
+      <li><b>1</b><span class="f">答{こた}えを見{み}る</span></li>
+      <li><b>2</b><span class="f">すぐ解{と}く</span></li>
+      <li><b>3</b><span class="f">時間{じかん}をおいて解{と}く</span></li>
+      <li><b>4</b><span class="f">まちがいをノートに</span></li>
+      <li><b>5</b><span class="f">寝{ね}る前{まえ}にノート</span></li>
+    </ol>
+  </div>
+
+  <div class="card blk" id="studyCard">
+    <h2 class="sec f">学習{がくしゅう}セット（10問{もん}ずつ）</h2>
+    <div id="setList"></div>
+    <div class="newset">
+      <label><span class="f">科目{かもく}</span><select id="nsSubj"></select></label>
+      <label><span class="f">③までの時間{じかん}</span><select id="nsWait"><option value="1">1時間後</option><option value="3">3時間後</option><option value="24">次の日</option></select></label>
+      <button class="btn primary f" id="nsStart">新{あたら}しいセットを始{はじ}める</button>
+    </div>
+  </div>
+
+  <div class="card blk" id="noteCard">
+    <h2 class="sec f">④⑤ 復習{ふくしゅう}ノート</h2>
+    <div class="stats two">
+      <div><b id="noteCount">0</b><span class="f">ノートの問題{もんだい}</span></div>
+      <div><b id="streak">0</b><span class="f">寝{ね}る前{まえ}の見直{みなお}し（連続{れんぞく}日数{にっすう}）</span></div>
+    </div>
+    <p id="noteToday" class="today"></p>
+    <div class="starts">
+      <button class="btn primary f" id="noteBed">⑤寝{ね}る前{まえ}にノートを見{み}る</button>
+      <button class="btn f" id="noteOpen">④ノートを開{ひら}く・メモを書{か}く</button>
+    </div>
+  </div>
+
+  <details class="card blk free">
+    <summary class="f">そのほかの解{と}き方{かた}（自由{じゆう}に解{と}く）</summary>
     <div class="stats">
       <div><b id="stDone">0</b><span class="f">解{と}いた問題{もんだい}</span></div>
       <div><b id="stRate">–</b><span class="f">前回{ぜんかい}の正答率{せいとうりつ}</span></div>
@@ -146,10 +226,8 @@ h2.sec{font-size:1.25em;margin:32px 0 10px}
       <button class="btn f" data-mode="new">まだ解{と}いていない問題{もんだい}</button>
       <button class="btn f" data-mode="all">125問{もん}を通{とお}しで解{と}く</button>
     </div>
-  </div>
-
-  <h2 class="sec f">科目{かもく}でえらぶ</h2>
-  <ul class="subj" id="subjList"></ul>
+    <h3 class="sub f">科目{かもく}でえらぶ</h3>
+    <ul class="subj" id="subjList"></ul>
   <p class="note f">オレンジの帯{おび}は、前回{ぜんかい}正解{せいかい}した問題{もんだい}の割合{わりあい}です。</p>
   <div class="src f"><b>出典{しゅってん}と注意{ちゅうい}</b><br>問題{もんだい}・正答{せいとう}：公益{こうえき}財団{ざいだん}法人{ほうじん}社会{しゃかい}福祉{ふくし}振興{しんこう}・試験{しけん}センター「第{だい}36回{かい}〜第{だい}38回{かい}介護{かいご}福祉士{ふくしし}国家{こっか}試験{しけん}」。問題文{もんだいぶん}は原文{げんぶん}のまま載{の}せています（改行{かいぎょう}・空白{くうはく}のみ調整{ちょうせい}）。<br>解説{かいせつ}とふりがなは、このアプリが独自{どくじ}に作{つく}ったもので、試験{しけん}センターとは関係{かんけい}ありません。ふりがなは自動{じどう}でつけたため、読{よ}みがちがう場合{ばあい}があります。<br>法改正{ほうかいせい}などにより、現在{げんざい}では問題{もんだい}として成{な}り立{た}たないものがある可能性{かのうせい}があります。<br><a href="https://www.sssc.or.jp/kaigo/past_exam/index.html" target="_blank" rel="noopener">試験{しけん}センターの過去問{かこもん}ページ</a></div>
   <div class="foot">
@@ -164,6 +242,7 @@ h2.sec{font-size:1.25em;margin:32px 0 10px}
     <div class="track"><i id="qprog"></i></div>
     <span id="qpos"></span>
   </div>
+  <p class="modebar" id="modebar" hidden></p>
   <article class="card qcard">
     <p class="tag" id="qtag"></p>
     <div class="case" id="qcase" hidden></div>
@@ -197,21 +276,47 @@ h2.sec{font-size:1.25em;margin:32px 0 10px}
       </form>
       <p class="ainote f" id="aiNote">AIの説明{せつめい}はまちがうこともあります。大事{だいじ}なことはテキストでも確認{かくにん}しましょう。</p>
     </div>
-    <button class="btn primary" id="next"></button>
+    <div class="nav2"><button class="btn org" id="toNote"></button><button class="btn primary" id="next"></button></div>
   </div>
 </section>
 
 <section id="result" hidden>
   <div class="card">
-    <h2 class="f">おつかれさまでした</h2>
-    <p class="score"><span id="rScore">0</span><small> / <span id="rTotal">0</span><span class="f">問{もん}正解{せいかい}</span></small></p>
+    <h2 id="rTitle"></h2>
+    <p class="score" id="rScoreWrap"><span id="rScore">0</span><small> / <span id="rTotal">0</span><span class="f">問{もん}正解{せいかい}</span></small></p>
     <p id="rMsg"></p>
+    <p class="rstep" id="rStep" hidden></p>
     <ul class="rlist" id="rList"></ul>
     <div class="starts">
+      <button class="btn primary f" id="rNext" hidden></button>
       <button class="btn org f" id="rRetry">まちがえた問題{もんだい}をもう一度{いちど}</button>
       <button class="btn primary f" id="rHome">ホームにもどる</button>
     </div>
   </div>
+</section>
+
+<section id="note" hidden>
+  <div class="qbar">
+    <button class="link f" id="nBack">← もどる</button>
+    <div class="track" id="bTrackWrap" hidden><i id="bTrack"></i></div>
+    <span id="bPos"></span>
+  </div>
+  <h2 class="ntitle" id="nTitle"></h2>
+  <p class="nlead" id="nLead"></p>
+  <div id="noteList"></div>
+  <article class="card" id="bedCard" hidden>
+    <p class="tag" id="bTag"></p>
+    <p class="qno" id="bNo"></p>
+    <p class="qtext" id="bQ"></p>
+    <ol class="choices plainc" id="bC"></ol>
+    <div id="bAns" hidden>
+      <p class="ans" id="bAnsT"></p>
+      <p id="bExp"></p>
+      <div class="memo show" id="bMemo" hidden></div>
+    </div>
+    <div class="nav2" id="bBtns1"><button class="btn primary f" id="bShow">答{こた}えを見{み}る</button></div>
+    <div class="nav2" id="bBtns2" hidden><button class="btn f" id="bKeep">まだ覚{おぼ}えていない</button><button class="btn primary f" id="bDone">覚{おぼ}えた（ノートから外{はず}す）</button></div>
+  </article>
 </section>
 </main>
 <div class="toast" id="toast" hidden></div>
@@ -291,14 +396,145 @@ function renderHome(){
   $('stWeak').textContent=weak;
   document.querySelector('[data-mode=weak]').disabled=!weak;
   document.querySelector('[data-mode=new]').disabled=done.length===Q.length;
+  renderStudy();
   $('subjList').innerHTML=SUBJ.map((s,i)=>{
     const qs=Q.filter(q=>q.s===i),c=qs.filter(q=>prog[q.id]&&prog[q.id].last===1).length;
     return `<li><button class="sb" data-s="${i}"><span>${F(s)}</span><span class="meter"><i style="width:${qs.length?c/qs.length*100:0}%"></i></span><span class="sc">${c}/${qs.length}</span></button></li>`;
   }).join('');
 }
 
+
+/* ===== 5ステップ学習 ===== */
+const QBY={};
+let S=Object.assign({sets:[],note:{},nd:{},wait:3,up:0},load('kf-study',{}));
+if(!Array.isArray(S.sets))S.sets=[];if(!S.note||typeof S.note!=='object')S.note={};if(!S.nd||typeof S.nd!=='object')S.nd={};
+let stDoc=null,stSaving=Promise.resolve();
+function saveStudy(){
+  S.up=Date.now();store('kf-study',S);
+  if(stDoc){const b=JSON.parse(JSON.stringify(S));stSaving=stSaving.then(()=>stDoc.set(b)).catch(()=>{})}
+}
+(async()=>{
+  if(!window.claude)return;
+  try{
+    const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!d||!u)return;const id=await u.id();if(!id)return;
+    const ref=d.doc('data/users/'+id+'/study');const snap=await ref.get();
+    const r=snap.exists?snap.data():null;
+    stDoc=ref;
+    if(r&&Array.isArray(r.sets)&&(+r.up||0)>(S.up||0)){S=Object.assign({sets:[],note:{},nd:{},wait:3,up:0},JSON.parse(JSON.stringify(r)));store('kf-study',S);renderHome()}
+    else if(S.up)saveStudy();
+  }catch(e){}
+})();
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function streak(){
+  let n=0;const d=new Date();
+  const key=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+  if(!S.nd[key(d)])d.setDate(d.getDate()-1);
+  while(S.nd[key(d)]){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+const noteIds=()=>Object.keys(S.note).filter(id=>QBY[id]).sort((a,b)=>(S.note[a].at||0)-(S.note[b].at||0));
+function addNote(q){if(!S.note[q.id]){S.note[q.id]={at:Date.now(),memo:''};saveStudy()}}
+function fmtLeft(ms){const m=Math.ceil(ms/60000);if(m>=60*20){const t=new Date(Date.now()+ms);return (t.getMonth()+1)+'月'+t.getDate()+'日 '+t.getHours()+'時'+String(t.getMinutes()).padStart(2,'0')+'分ごろ'}return m>=60?'あと'+Math.floor(m/60)+'時間'+(m%60?m%60+'分':''):'あと'+m+'分'}
+const STEPN=['','①答{こた}えを見{み}る','②すぐに解{と}く','③もう一度{いちど}解{と}く'];
+function renderStudy(){
+  const opts=['<option value="-1">おまかせ（全科目から）</option>'].concat(SUBJ.map((s,i)=>`<option value="${i}">${esc(plain(s))}</option>`)).join('');
+  const sel=$('nsSubj');const v=sel.value;sel.innerHTML=opts;if(v)sel.value=v;
+  $('nsWait').value=String(S.wait||3);
+  const sets=S.sets.filter(st=>st.qids.every(id=>QBY[id]));
+  $('setList').innerHTML=sets.length?sets.map(st=>{
+    const now=Date.now();let msg='',btn='';
+    if(st.step===1){msg='まず答{こた}えと解説{かいせつ}を読{よ}んで覚{おぼ}えましょう。';btn=STEPN[1]}
+    else if(st.step===2){msg='①がおわりました。忘{わす}れないうちに、すぐ解{と}きましょう。';btn=STEPN[2]}
+    else if(st.step===3){const left=st.t2+st.wait*3600000-now;
+      if(left>0)msg='②の結果{けっか}：'+st.r2.ok+'/'+st.r2.n+'問{もん}正解{せいかい}。③は'+fmtLeft(left)+'に解{と}けます。';
+      else{msg='時間{じかん}がたちました。③もう一度{いちど}解{と}いて、覚{おぼ}えているか確{たし}かめましょう。';btn=STEPN[3]}}
+    else msg='完了{かんりょう}！ ②'+st.r2.ok+'/'+st.r2.n+' → ③'+st.r3.ok+'/'+st.r3.n+'問{もん}正解{せいかい}。まちがえた問題{もんだい}はノートで復習{ふくしゅう}しましょう。';
+    const pills=[1,2,3].map(i=>`<li class="${st.step>i?'done':st.step===i?'now':''}">${['','①','②','③'][i]}</li>`).join('')+`<li class="${st.step>3?'done':''}">④⑤</li>`;
+    return `<div class="set"><div class="sethd"><span>第${st.k}回・${st.s<0?'おまかせ':esc(plain(SUBJ[st.s]))}</span><small>${st.qids.length}問・${new Date(st.c).getMonth()+1}/${new Date(st.c).getDate()}開始</small></div><ol class="mini">${pills}</ol><p class="setmsg">${F(msg)}</p><div class="setbtns">${btn?`<button class="btn primary" data-act="go" data-id="${st.id}">${F(btn)}</button>`:''}<button class="link" data-act="del" data-id="${st.id}">${st.step>3?F('このセットを消{け}す'):F('やめる')}</button></div></div>`;
+  }).join(''):'<p class="empty">'+F('まだセットがありません。下{した}の「新{あたら}しいセットを始{はじ}める」から始{はじ}めましょう。')+'</p>';
+  const nc=noteIds().length;
+  $('noteCount').textContent=nc;$('streak').textContent=streak();
+  $('noteToday').innerHTML=F(nc===0?'まちがえた問題{もんだい}は、自動{じどう}でノートに入{はい}ります。':S.nd[today()]?'今日{きょう}の見直{みなお}しはおわりました。おやすみなさい。':'今夜{こんや}、寝{ね}る前{まえ}にノートを見直{みなお}しましょう。');
+  $('noteBed').disabled=!nc;
+}
+$('nsWait').onchange=()=>{S.wait=+$('nsWait').value;saveStudy()};
+$('nsStart').onclick=()=>{
+  if(!Q.length)return;
+  const s=+$('nsSubj').value;
+  let pool=s<0?Q.slice():Q.filter(q=>q.s===s);
+  const used=new Set(S.sets.flatMap(st=>st.qids));
+  const fresh=pool.filter(q=>!used.has(q.id)&&!prog[q.id]);
+  const rest=pool.filter(q=>!fresh.includes(q));
+  pool=shuffle(fresh).concat(shuffle(rest)).slice(0,10).sort((a,b)=>a.n-b.n);
+  const st={id:'s'+Date.now(),k:set.kai,s,qids:pool.map(q=>q.id),step:1,wait:+$('nsWait').value||3,c:Date.now(),t2:0,r2:null,r3:null};
+  S.sets.unshift(st);S.wait=st.wait;saveStudy();runSet(st);
+};
+let delArm=null;
+$('setList').onclick=e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const st=S.sets.find(x=>x.id===b.dataset.id);if(!st)return;
+  if(b.dataset.act==='go')runSet(st);
+  else{ if(delArm!==st.id){delArm=st.id;b.innerHTML=F('もう一度{いちど}押{お}すと消{け}えます');setTimeout(()=>{delArm=null;renderStudy()},4000);return}
+    S.sets=S.sets.filter(x=>x!==st);delArm=null;saveStudy();renderStudy()}
+};
+function runSet(st){
+  const list=st.qids.map(id=>QBY[id]).filter(Boolean);
+  const mode=st.step===1?'look':st.step===2?'s2':'s3';
+  run={list:mode==='look'?list:shuffle(list),i:0,res:[],mode,set:st};show('quiz');showQ();
+}
+/* ノート */
+let bed={ids:[],i:0};
+function openNote(){
+  bed={ids:[],i:0};
+  $('nTitle').innerHTML=F('④ 復習{ふくしゅう}ノート');
+  $('nLead').innerHTML=F('まちがえた問題{もんだい}がたまっていきます。正解{せいかい}と、覚{おぼ}えるためのメモを自分{じぶん}の言葉{ことば}で書{か}いておきましょう。');
+  $('bedCard').hidden=true;$('bTrackWrap').hidden=true;$('bPos').textContent='';
+  const ids=noteIds();
+  $('noteList').innerHTML=ids.length?ids.map(id=>{const q=QBY[id],t=plain(q.q);return `<div class="card nitem" data-id="${esc(id)}"><p class="meta">第${q.k}回 問題${q.n}・${F(SUBJ[q.s])}</p><p class="nq">${F(q.q)}</p><p class="na">${F('正解{せいかい}：')}${aIdx(q).map(i=>(i+1)+'. '+F(q.c[i])).join('<br>')}</p><details><summary>${F('解説{かいせつ}を見{み}る')}</summary><p>${F(q.e)}</p></details><textarea placeholder="覚えるためのメモ（例：脱健着患＝脱ぐのは健側から）" aria-label="メモ">${esc(S.note[id].memo||'')}</textarea><div class="row"><span class="meta">${F('メモは自動{じどう}で保存{ほぞん}されます')}</span><button class="link" data-rm="1">${F('ノートから外{はず}す')}</button></div></div>`}).join(''):'<p class="empty">'+F('ノートはまだ空{から}です。学習{がくしゅう}セットの②③でまちがえると、ここに入{はい}ります。')+'</p>';
+  $('noteList').hidden=false;show('note');
+}
+let memoT;
+$('noteList').addEventListener('input',e=>{const t=e.target.closest('textarea');if(!t)return;const id=t.closest('.nitem').dataset.id;if(!S.note[id])return;S.note[id].memo=t.value.slice(0,1000);clearTimeout(memoT);memoT=setTimeout(saveStudy,800)});
+$('noteList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const it=b.closest('.nitem');delete S.note[it.dataset.id];saveStudy();it.remove();if(!noteIds().length)openNote()});
+function openBed(){
+  const ids=noteIds();if(!ids.length)return;
+  bed={ids,i:0};
+  $('nTitle').innerHTML=F('⑤ 寝{ね}る前{まえ}のノート');
+  $('nLead').innerHTML=F('問題{もんだい}を見{み}て答{こた}えを思{おも}い出{だ}してから、「答{こた}えを見{み}る」を押{お}しましょう。');
+  $('noteList').hidden=true;$('bedCard').hidden=false;$('bTrackWrap').hidden=false;show('note');showBed();
+}
+const aIdx=q=>Array.isArray(q.a)?q.a:[q.a];
+function showBed(){
+  const q=QBY[bed.ids[bed.i]];
+  $('bPos').textContent=(bed.i+1)+' / '+bed.ids.length;$('bTrack').style.width=(bed.i/bed.ids.length*100)+'%';
+  $('bTag').innerHTML=F(SUBJ[q.s]);$('bNo').textContent='第'+q.k+'回 問題 '+q.n;
+  $('bQ').innerHTML=F(q.q);
+  $('bC').innerHTML=q.c.map((c,k)=>`<li><div class="ch"><span class="no">${k+1}</span><span>${F(c)}</span></div></li>`).join('');
+  $('bAns').hidden=true;$('bBtns1').hidden=false;$('bBtns2').hidden=true;window.scrollTo(0,0);
+}
+$('bShow').onclick=()=>{
+  const q=QBY[bed.ids[bed.i]];
+  document.querySelectorAll('#bC .ch').forEach((c,i)=>c.classList.add(isA(q,i)?'right':'dim'));
+  $('bAnsT').innerHTML=F('正解{せいかい}は '+aTxt(q)+' 番{ばん}です。');$('bExp').innerHTML=F(q.e);
+  const m=S.note[q.id]&&S.note[q.id].memo;$('bMemo').hidden=!m;$('bMemo').textContent=m?'メモ：'+m:'';
+  $('bAns').hidden=false;$('bBtns1').hidden=true;$('bBtns2').hidden=false;
+};
+function bedNext(remove){
+  const id=bed.ids[bed.i];if(remove){delete S.note[id]}
+  bed.i++;
+  if(bed.i<bed.ids.length){if(remove)saveStudy();showBed();return}
+  S.nd[today()]=1;saveStudy();
+  $('bTrack').style.width='100%';
+  toast('今日{きょう}の見直{みなお}しおわり！ '+streak()+'日{にち}連続{れんぞく}です');
+  renderHome();show('home');
+}
+$('bKeep').onclick=()=>bedNext(false);$('bDone').onclick=()=>bedNext(true);
+$('noteOpen').onclick=openNote;$('noteBed').onclick=openBed;
+$('nBack').onclick=()=>{renderHome();show('home')};
+setInterval(()=>{if(!$('home').hidden)renderStudy()},60000);
+
 /* 画面切り替え */
-function show(id){for(const s of ['home','quiz','result'])$(s).hidden=s!==id;stopSpeak();window.scrollTo(0,0)}
+function show(id){for(const s of ['home','quiz','result','note'])$(s).hidden=s!==id;stopSpeak();window.scrollTo(0,0)}
 
 let run={list:[],i:0,res:[]},cur=null,picked=-1,chat=[],busy=false;
 function start(mode,s){
@@ -311,7 +547,7 @@ function start(mode,s){
   if(!pool.length){toast(mode==='weak'?'苦手{にがて}な問題{もんだい}はありません':'問題{もんだい}がありません');return}
   if(mode==='rand'||mode==='weak')pool=shuffle(pool);else pool=pool.slice().sort((x,y)=>x.n-y.n);
   if(mode==='rand')pool=pool.slice(0,10);
-  run={list:pool,i:0,res:[]};show('quiz');showQ();
+  run={list:pool,i:0,res:[],mode:'free'};show('quiz');showQ();
 }
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>start(b.dataset.mode));
 $('subjList').onclick=e=>{const b=e.target.closest('.sb');if(b)start('subj',+b.dataset.s)};
@@ -328,7 +564,21 @@ function showQ(){
   if(cur.fig)$('qfig').innerHTML=F('この問題{もんだい}は図{ず}を見{み}て答{こた}えます。')+' <a href="https://www.sssc.or.jp/kaigo/past_exam/pdf/no'+cur.k+'/'+esc(cur.fig)+'" target="_blank" rel="noopener">'+F('試験{しけん}センターの問題{もんだい}PDFで図{ず}を見{み}る')+'</a>';
   $('choices').innerHTML=cur.c.map((c,k)=>`<li><button class="ch" data-k="${k}"><span class="no">${k+1}</span><span>${F(c)}</span></button></li>`).join('');
   $('stamp').hidden=true;$('after').hidden=true;$('chat').innerHTML='';$('aiIn').value='';
+  const MB={look:'①答{こた}えを見{み}る ―― 正解{せいかい}と解説{かいせつ}を読{よ}んで覚{おぼ}えましょう',s2:'②すぐに解{と}く ―― さっき見{み}た問題{もんだい}です',s3:'③時間{じかん}をおいて解{と}く ―― 覚{おぼ}えているかな？'};
+  $('modebar').hidden=!MB[run.mode];$('modebar').className='modebar'+(run.mode==='look'?' o':'');if(MB[run.mode])$('modebar').innerHTML=F(MB[run.mode]);
+  noteBtn();
+  if(run.mode==='look')reveal();
   stopSpeak();window.scrollTo(0,0);
+}
+function noteBtn(){$('toNote').innerHTML=F(S.note[cur.id]?'ノートに入{はい}っています ✓':'ノートに入{い}れる');$('toNote').disabled=!!S.note[cur.id]}
+$('toNote').onclick=()=>{addNote(cur);noteBtn()};
+function reveal(){
+  picked=aIdx(cur)[0];
+  document.querySelectorAll('.ch').forEach((b,i)=>{b.disabled=true;b.classList.add(isA(cur,i)?'right':'dim')});
+  $('qans').innerHTML=F('正解{せいかい}は '+aTxt(cur)+' 番{ばん}です。');
+  $('qexp').innerHTML=F(cur.e);
+  $('next').innerHTML=F(run.i===run.list.length-1?'①をおわる':'次{つぎ}の問題{もんだい}へ');
+  $('after').hidden=false;$('qprog').style.width=((run.i+1)/run.list.length*100)+'%';
 }
 $('choices').onclick=e=>{const b=e.target.closest('.ch');if(b)answer(+b.dataset.k)};
 
@@ -338,6 +588,8 @@ function answer(k){
   document.querySelectorAll('.ch').forEach((b,i)=>{b.disabled=true;if(isA(cur,i))b.classList.add('right');else if(i===k)b.classList.add('wrong');else b.classList.add('dim')});
   const p=prog[cur.id]||{n:0,ok:0,last:0};p.n++;if(ok)p.ok++;p.last=ok?1:0;prog[cur.id]=p;saveProg();
   run.res.push({q:cur,ok});
+  if(!ok&&(run.mode==='s2'||run.mode==='s3'))addNote(cur);
+  noteBtn();
   const st=$('stamp');st.className='stamp'+(ok?'':' x');st.innerHTML=ok?'<b>○</b>'+F('正解{せいかい}'):'<b>×</b>'+F('ざんねん');st.hidden=false;
   $('qans').innerHTML=F('正解{せいかい}は '+aTxt(cur)+' 番{ばん}です。')+(ok?'':' '+F('あなたの答{こた}えは '+(k+1)+' 番{ばん}でした。'));
   $('qexp').innerHTML=F(cur.e);
@@ -345,24 +597,41 @@ function answer(k){
   $('after').hidden=false;
   $('qprog').style.width=((run.i+1)/run.list.length*100)+'%';
 }
-$('next').onclick=()=>{if(run.i<run.list.length-1){run.i++;showQ()}else showResult()};
+$('next').onclick=()=>{if(run.i<run.list.length-1){run.i++;showQ();return}
+  const st=run.set;
+  if(st&&run.mode==='look'){st.step=2;saveStudy()}
+  else if(st&&run.mode==='s2'){st.step=3;st.t2=Date.now();st.r2={ok:run.res.filter(r=>r.ok).length,n:run.res.length};saveStudy()}
+  else if(st&&run.mode==='s3'){st.step=4;st.r3={ok:run.res.filter(r=>r.ok).length,n:run.res.length};saveStudy()}
+  showResult()};
 $('back').onclick=()=>{renderHome();show('home')};
 
 function showResult(){
+  const st=run.set,m=run.mode;
+  $('rTitle').innerHTML=F(m==='look'?'①おわり':m==='s2'?'②おわり':m==='s3'?'③おわり・セット完了{かんりょう}':'おつかれさまでした');
+  $('rNext').hidden=m!=='look';$('rStep').hidden=m==='free';$('rScoreWrap').hidden=m==='look';
+  if(m==='look'){
+    $('rMsg').innerHTML='';$('rList').innerHTML='';$('rRetry').hidden=true;
+    $('rStep').innerHTML=F('答{こた}えを見{み}て覚{おぼ}えました。忘{わす}れないうちに、同{おな}じ問題{もんだい}を②すぐに解{と}いてみましょう。');
+    $('rNext').innerHTML=F('②すぐに解{と}く');show('result');return;
+  }
   const ok=run.res.filter(r=>r.ok).length,n=run.res.length,rate=ok/n;
+  const wrong=n-ok;
+  if(m==='s2')$('rStep').innerHTML=F((wrong?'まちがえた'+wrong+'問{もん}はノートに入{い}れました。':'全問{ぜんもん}正解{せいかい}です！')+'③は'+fmtLeft(st.wait*3600000)+'に解{と}けます。ホームの学習{がくしゅう}セットから始{はじ}めてください。');
+  if(m==='s3')$('rStep').innerHTML=F((wrong?'まちがえた'+wrong+'問{もん}はノートに入{い}れました。':'全問{ぜんもん}覚{おぼ}えていました！')+'ノートは毎日{まいにち}、寝{ね}る前{まえ}に見直{みなお}しましょう。');
   $('rScore').textContent=ok;$('rTotal').textContent=n;
   $('rMsg').innerHTML=F(rate===1?'全問{ぜんもん}正解{せいかい}です。すばらしい！':rate>=.6?'よくできました。まちがえた問題{もんだい}をもう一度{いちど}見直{みなお}しましょう。':'少{すこ}しずつで大丈夫{だいじょうぶ}です。解説{かいせつ}とAIチューターで復習{ふくしゅう}しましょう。');
   $('rList').innerHTML=run.res.map(r=>{const t=plain(r.q.q);return `<li class="${r.ok?'o':'x'}"><span class="mk">${r.ok?'○':'×'}</span><span><b>問題${r.q.n}</b> ${esc(t.length>40?t.slice(0,40)+'…':t)}</span></li>`}).join('');
-  $('rRetry').hidden=ok===n;
+  $('rRetry').hidden=ok===n||m!=='free';
   show('result');
 }
 $('rRetry').onclick=()=>start('list',run.res.filter(r=>!r.ok).map(r=>r.q));
 $('rHome').onclick=()=>{renderHome();show('home')};
+$('rNext').onclick=()=>{if(run.set)runSet(run.set)};
 
 let armed=false;
 $('reset').onclick=()=>{
   if(!armed){armed=true;$('reset').innerHTML=F('本当{ほんとう}に消{け}す場合{ばあい}はもう一度{いちど}押{お}す');setTimeout(()=>{armed=false;$('reset').innerHTML=F('記録{きろく}をリセット')},4000);return}
-  armed=false;prog={};saveProg();renderHome();$('reset').innerHTML=F('記録{きろく}をリセット');toast('記録{きろく}を消{け}しました');
+  armed=false;prog={};saveProg();S={sets:[],note:{},nd:{},wait:3,up:0};saveStudy();renderHome();$('reset').innerHTML=F('記録{きろく}をリセット');toast('記録{きろく}を消{け}しました');
 };
 
 /* 読み上げ */
@@ -442,6 +711,7 @@ function setKai(k){
   set.kai=k;store('kf-set',set);
   document.querySelectorAll('[data-kai]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.kai===k));
   $('heroText').innerHTML=F(KINFO[k]+'の本番{ほんばん}の問題{もんだい}125問{もん}。答{こた}えるとすぐに解説{かいせつ}が出{で}ます。');
+  for(const kk in DATA)for(const q of DATA[kk])QBY[q.id]=q;
   Q=DATA[k]||[];
   document.querySelectorAll('[data-mode]').forEach(b=>b.disabled=!Q.length);
   renderHome();
