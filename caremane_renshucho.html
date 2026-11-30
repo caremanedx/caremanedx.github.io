@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ケアマネ試験 れんしゅう帳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: やさしく、はっきり。現場の職員が休憩中に1問ずつ解ける練習帳
+   IDEA: 赤ペンで丸つけする紙の問題集。答えると○×のスタンプが押される
+   PICTURE: 開いてすぐの学習状況カードと、科目ごとの進み具合の帯
+   COLOUR and TYPE: 生成りの紙・紺のインク・橙のしおり／BIZ UDPゴシック本文、Zen Maru Gothic見出し
+   LAYOUT: 1カラム最大760px。問題画面は 問題→選択肢→解説→AIチューター の縦の流れ */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f3ea,#121822);--paper:light-dark(#fffefb,#1b2330);--ink:light-dark(#1d2433,#e8ecf3);--sub:light-dark(#5d6677,#a3adbf);
+--line:light-dark(#e3dccd,#2d3848);--navy:light-dark(#1f4e8c,#86b6f5);--navyBg:light-dark(#e9f0fa,#1c2b42);
+--org:light-dark(#c95a17,#f39a5b);--orgBg:light-dark(#fcefe4,#3a291d);--ng:light-dark(#c4362c,#ff8f86);--ngBg:light-dark(#fbebe9,#3b2121)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.95 "BIZ UDPGothic","Hiragino Sans","Meiryo",sans-serif;overflow-x:clip}
+html.big body{font-size:20px}
+html.nofuri body{line-height:1.75}
+html.nofuri rt{display:none}
+rt{font-size:.52em;color:var(--sub);font-weight:400}
+h1,h2,h3{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif;line-height:1.35;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:light-dark(#fff,#0f1622);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:10px max(4vw,14px)}
+.brand{font-family:"Zen Maru Gothic",sans-serif;font-size:1.05em;line-height:1.3}
+.brand small{display:block;font-family:"BIZ UDPGothic",sans-serif;font-size:.72em;opacity:.85}
+.tog{display:flex;gap:6px}
+.tog button{min-height:40px;padding:4px 12px;border-radius:999px;border:2px solid currentColor;background:transparent;font-size:.82em;line-height:1.2}
+.tog button[aria-pressed=true]{background:light-dark(#fff,#0f1622);color:var(--navy);border-color:light-dark(#fff,#0f1622)}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(18px,3vw,32px) max(4vw,14px) 64px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);box-shadow:0 2px 0 var(--line)}
+.hero{background:var(--paper) repeating-linear-gradient(transparent 0 35px,light-dark(#f1ece2,#232d3b) 35px 36px);background-blend-mode:normal}
+.hero h1{font-size:clamp(1.6em,5vw,2.2em)}
+.hero p{margin:.3em 0 0;color:var(--sub)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.stats div{background:var(--bg);border-radius:12px;padding:10px 12px;line-height:1.3}
+.stats b{display:block;font-size:1.9em;font-family:"Zen Maru Gothic",sans-serif;color:var(--navy);white-space:nowrap}
+.stats span{font-size:.8em;color:var(--sub)}
+.kai{display:flex;gap:8px;margin:14px 0 4px}
+.kai button{min-height:44px;padding:4px 18px;border-radius:999px;border:2px solid var(--navy);background:var(--paper);color:var(--navy);font-weight:700}
+.kai button[aria-pressed=true]{background:var(--navy);color:light-dark(#fff,#0f1622)}
+#heroText{margin:.3em 0 0;color:var(--sub)}
+.starts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.btn{min-height:56px;border-radius:14px;border:2px solid var(--navy);background:var(--paper);color:var(--navy);font-weight:700;padding:8px 12px;line-height:1.5}
+.btn.primary{background:var(--navy);color:light-dark(#fff,#0f1622)}
+.btn.org{border-color:var(--org);color:var(--org)}
+.btn:disabled{opacity:.45;cursor:default}
+h2.sec{font-size:1.25em;margin:32px 0 10px}
+.subj{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sb{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 92px 3.4em;gap:12px;align-items:center;text-align:start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:56px}
+.sb:hover{border-color:var(--navy)}
+.meter{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--org);border-radius:6px}
+.sc{font-size:.85em;color:var(--sub);text-align:end;white-space:nowrap}
+.note{font-size:.82em;color:var(--sub);margin:18px 0 0}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:22px;font-size:.82em;color:var(--sub)}
+.link{background:none;border:0;color:var(--sub);text-decoration:underline;min-height:44px;padding:0 4px}
+.qbar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.qbar .link{flex:none}
+.track{flex:1;height:8px;border-radius:5px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--navy);transition:width .3s}
+#qpos{flex:none;font-size:.85em;color:var(--sub);white-space:nowrap}
+.tag{display:inline-block;margin:0 0 8px;padding:0 12px;border-radius:999px;background:var(--orgBg);color:var(--org);font-size:.82em;font-weight:700}
+.qcard{position:relative}
+.qtext{font-size:1.12em;margin:0 0 6px;white-space:pre-line}
+.qno{margin:0;font-weight:700;color:var(--navy)}
+.qnote{display:block;font-size:.85em;color:var(--sub);margin-top:6px}
+.case{white-space:pre-line;background:var(--bg);border-left:4px solid var(--org);border-radius:8px;padding:12px 14px;margin:6px 0 14px;font-size:.95em}
+.fig{background:var(--orgBg);border-radius:10px;padding:10px 14px;font-size:.9em}
+.fig a,.src a{color:var(--navy)}
+.src{margin-top:14px;font-size:.8em;color:var(--sub);line-height:1.8;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.speak{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:.85em}
+.speak svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.speak.on{background:var(--navy);color:light-dark(#fff,#0f1622);border-color:var(--navy)}
+.choices{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.ch{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:start;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:56px}
+.ch:not(:disabled):hover{border-color:var(--navy);background:var(--navyBg)}
+.ch .no{flex:none;width:32px;height:32px;margin-top:4px;border-radius:50%;border:2px solid var(--navy);color:var(--navy);display:grid;place-items:center;font-weight:700;line-height:1}
+.ch:disabled{cursor:default}
+.ch.right{border-color:var(--navy);background:var(--navyBg)}
+.ch.right .no{background:var(--navy);color:light-dark(#fff,#0f1622)}
+.ch.wrong{border-color:var(--ng);background:var(--ngBg)}
+.ch.wrong .no{border-color:var(--ng);background:var(--ng);color:#fff}
+.ch.dim{opacity:.55}
+.ch.sel{border-color:var(--org);background:var(--orgBg)}
+.ch.sel .no{background:var(--org);border-color:var(--org);color:#fff}
+.ch.miss{border-color:var(--navy);border-style:dashed;background:var(--navyBg)}
+.check{width:100%;margin-top:14px}
+.need{display:inline-block;margin-left:6px;padding:0 10px;border-radius:999px;background:var(--navyBg);color:var(--navy);font-size:.85em;font-weight:700}
+.expcard{position:relative}
+.expcard .ans{padding-right:104px}
+.stamp{position:absolute;top:-14px;right:14px;width:96px;height:96px;border-radius:50%;border:5px solid var(--navy);color:var(--navy);display:grid;place-items:center;text-align:center;font:700 .9em/1.2 "Zen Maru Gothic",sans-serif;transform:rotate(-12deg);background:var(--paper);pointer-events:none;animation:pop .35s ease-out}
+.stamp b{display:block;font-size:2.2em;line-height:1}
+.stamp.x{border-color:var(--ng);color:var(--ng)}
+@keyframes pop{from{transform:rotate(-12deg) scale(1.8);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.stamp{animation:none}.track i{transition:none}}
+.after{display:grid;gap:14px;margin-top:14px}
+.after h3{font-size:1.1em;margin-bottom:6px}
+.ans{font-weight:700;color:var(--navy);margin:0}
+.after p{margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chip{min-height:44px;padding:4px 14px;border-radius:999px;border:1px solid var(--navy);background:var(--navyBg);color:var(--navy);font-size:.85em;line-height:1.6}
+.chat{display:grid;gap:10px}
+.ch span:last-child{white-space:pre-line}
+.bub{padding:10px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:92%}
+.bub.me{justify-self:end;background:var(--orgBg)}
+.bub.ai{justify-self:start;background:var(--bg);border:1px solid var(--line)}
+.aiform{display:flex;gap:8px;margin-top:12px}
+.aiform textarea{flex:1;font:inherit;font-size:16px;line-height:1.6;min-height:52px;resize:vertical;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);color:var(--ink)}
+.aiform .btn{flex:none;min-width:84px}
+.ainote{font-size:.82em;color:var(--sub);margin:8px 0 0}
+.score{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(3em,12vw,4.4em);line-height:1;color:var(--navy);margin:8px 0}
+.score small{font-size:.4em;color:var(--sub)}
+.rlist{list-style:none;margin:16px 0;padding:0;display:grid;gap:6px}
+.rlist li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92em;line-height:1.6}
+.mk{flex:none;width:1.6em;font-weight:700;font-size:1.2em;color:var(--navy)}
+.rlist .x .mk{color:var(--ng)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:.9em;max-width:90vw;z-index:9}
+
+.steps{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;counter-reset:s}
+.steps li{position:relative;background:var(--bg);border-radius:12px;padding:8px 6px 6px;text-align:center;font-size:.78em;line-height:1.5}
+.steps li b{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 4px;border-radius:50%;background:var(--navy);color:light-dark(#fff,#0f1622);font-family:"Zen Maru Gothic",sans-serif;font-size:1.15em}
+.steps li:nth-child(4) b,.steps li:nth-child(5) b{background:var(--org)}
+.blk{margin-top:18px}
+.blk h2.sec{margin:0 0 10px}
+.newset{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.newset label{display:grid;gap:2px;font-size:.85em;color:var(--sub)}
+.newset select{font:inherit;font-size:16px;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--paper);color:var(--ink)}
+.newset .btn{grid-column:1/-1}
+.set{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--bg)}
+.sethd{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700}
+.sethd small{font-weight:400;color:var(--sub)}
+.mini{list-style:none;display:flex;gap:6px;margin:8px 0;padding:0}
+.mini li{flex:1;text-align:center;font-size:.75em;border-radius:999px;padding:2px 0;background:var(--line);color:var(--sub)}
+.mini li.done{background:var(--navyBg);color:var(--navy)}
+.mini li.now{background:var(--navy);color:light-dark(#fff,#0f1622);font-weight:700}
+.setmsg{margin:0 0 8px;font-size:.9em}
+.setbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.setbtns .btn{flex:1;min-width:180px}
+.empty{color:var(--sub);font-size:.92em;margin:0}
+.stats.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.today{margin:0 0 12px;font-size:.92em}
+.free summary{cursor:pointer;font-weight:700;font-family:"Zen Maru Gothic",sans-serif;font-size:1.1em;list-style-position:outside;min-height:44px;display:list-item}
+.free[open] summary{margin-bottom:6px}
+h3.sub{font-size:1.05em;margin:18px 0 8px}
+.modebar{margin:0 0 10px;padding:8px 14px;border-radius:12px;background:var(--navy);color:light-dark(#fff,#0f1622);font-weight:700;font-size:.92em}
+.modebar.o{background:var(--org)}
+.nav2{display:flex;gap:10px;flex-wrap:wrap}
+.nav2 .btn{flex:1;min-width:150px}
+.rstep{background:var(--navyBg);border-radius:12px;padding:10px 14px;margin:8px 0}
+.ntitle{font-size:1.3em;margin:4px 0 4px}
+.nlead{color:var(--sub);font-size:.9em;margin:0 0 12px}
+.nitem{margin-bottom:12px}
+.nitem .meta{font-size:.82em;color:var(--sub);margin:0}
+.nitem .nq{margin:4px 0;white-space:pre-line}
+.nitem .na{font-weight:700;color:var(--navy);margin:4px 0}
+.nitem details{margin:6px 0;font-size:.92em}
+.nitem summary{cursor:pointer;color:var(--navy);min-height:36px}
+.nitem textarea{width:100%;font:inherit;font-size:16px;line-height:1.6;min-height:70px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--paper);color:var(--ink);resize:vertical}
+.nitem .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.memo.show{background:var(--orgBg);border-radius:10px;padding:8px 12px;white-space:pre-wrap;margin-top:8px}
+.plainc .ch{cursor:default}
+@media(max-width:600px){.steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.steps li{font-size:.68em;padding:6px 2px}.steps li b{width:26px;height:26px}.newset{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.starts{grid-template-columns:minmax(0,1fr)}.sb{grid-template-columns:minmax(0,1fr) 3.4em}.sb .meter{grid-column:1/-1;grid-row:2}.stamp{width:80px;height:80px;top:-12px;right:10px;font-size:.78em}.expcard .ans{padding-right:88px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand f">ケアマネ試験{しけん} れんしゅう帳{ちょう}<small>介護{かいご}支援{しえん}専門員{せんもんいん}実務{じつむ}研修{けんしゅう}受講{じゅこう}試験{しけん}・過去問{かこもん}（第{だい}28回{かい}）</small></div>
+  <div class="tog">
+    <button id="tFuri" class="f" aria-pressed="false" hidden>ふりがな</button>
+    <button id="tBig" class="f" aria-pressed="false">文字{もじ}を大{おお}きく</button>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="home">
+  <div class="card hero">
+    <h1 class="f">今日{きょう}も1問{もん}から</h1>
+    <div class="kai" role="group" aria-label="試験の回"><button data-kai="28" class="f">第{だい}28回{かい}</button></div>
+    <p id="heroText"></p>
+    <ol class="steps">
+      <li><b>1</b><span class="f">答{こた}えを見{み}る</span></li>
+      <li><b>2</b><span class="f">すぐ解{と}く</span></li>
+      <li><b>3</b><span class="f">時間{じかん}をおいて解{と}く</span></li>
+      <li><b>4</b><span class="f">まちがいをノートに</span></li>
+      <li><b>5</b><span class="f">寝{ね}る前{まえ}にノート</span></li>
+    </ol>
+  </div>
+
+  <div class="card blk" id="studyCard">
+    <h2 class="sec f">学習{がくしゅう}セット（10問{もん}ずつ）</h2>
+    <div id="setList"></div>
+    <div class="newset">
+      <label><span class="f">科目{かもく}</span><select id="nsSubj"></select></label>
+      <label><span class="f">③までの時間{じかん}</span><select id="nsWait"><option value="1">1時間後</option><option value="3">3時間後</option><option value="24">次の日</option></select></label>
+      <button class="btn primary f" id="nsStart">新{あたら}しいセットを始{はじ}める</button>
+    </div>
+  </div>
+
+  <div class="card blk" id="noteCard">
+    <h2 class="sec f">④⑤ 復習{ふくしゅう}ノート</h2>
+    <div class="stats two">
+      <div><b id="noteCount">0</b><span class="f">ノートの問題{もんだい}</span></div>
+      <div><b id="streak">0</b><span class="f">寝{ね}る前{まえ}の見直{みなお}し（連続{れんぞく}日数{にっすう}）</span></div>
+    </div>
+    <p id="noteToday" class="today"></p>
+    <div class="starts">
+      <button class="btn primary f" id="noteBed">⑤寝{ね}る前{まえ}にノートを見{み}る</button>
+      <button class="btn f" id="noteOpen">④ノートを開{ひら}く・メモを書{か}く</button>
+    </div>
+  </div>
+
+  <details class="card blk free">
+    <summary class="f">そのほかの解{と}き方{かた}（自由{じゆう}に解{と}く）</summary>
+    <div class="stats">
+      <div><b id="stDone">0</b><span class="f">解{と}いた問題{もんだい}</span></div>
+      <div><b id="stRate">–</b><span class="f">前回{ぜんかい}の正答率{せいとうりつ}</span></div>
+      <div><b id="stWeak">0</b><span class="f">苦手{にがて}な問題{もんだい}</span></div>
+    </div>
+    <div class="starts">
+      <button class="btn primary f" data-mode="rand">おまかせ10問{もん}</button>
+      <button class="btn org f" data-mode="weak">苦手{にがて}だけ復習{ふくしゅう}</button>
+      <button class="btn f" data-mode="new">まだ解{と}いていない問題{もんだい}</button>
+      <button class="btn f" data-mode="all">60問{もん}を通{とお}しで解{と}く</button>
+    </div>
+    <h3 class="sub f">科目{かもく}でえらぶ</h3>
+    <ul class="subj" id="subjList"></ul>
+  <p class="note f">オレンジの帯{おび}は、前回{ぜんかい}正解{せいかい}した問題{もんだい}の割合{わりあい}です。</p>
+  <div class="src f"><b>出典{しゅってん}と注意{ちゅうい}</b><br>問題{もんだい}・正答{せいとう}：「第{だい}28回{かい}（令和{れいわ}7年度{ねんど}）介護{かいご}支援{しえん}専門員{せんもんいん}実務{じつむ}研修{けんしゅう}受講{じゅこう}試験{しけん}」（問題{もんだい}作成{さくせい}：公益{こうえき}財団{ざいだん}法人{ほうじん}社会{しゃかい}福祉{ふくし}振興{しんこう}・試験{しけん}センター）。問題文{もんだいぶん}は原文{げんぶん}のまま載{の}せています（改行{かいぎょう}・空白{くうはく}のみ調整{ちょうせい}）。<br>解説{かいせつ}は、このアプリが独自{どくじ}に作{つく}ったもので、試験{しけん}センターとは関係{かんけい}ありません。<br>法改正{ほうかいせい}などにより、現在{げんざい}では問題{もんだい}として成{な}り立{た}たないものがある可能性{かのうせい}があります。解説{かいせつ}の内容{ないよう}は、最新{さいしん}の法令{ほうれい}・通知{つうち}でも確認{かくにん}してください。<br><a href="https://www.pref.wakayama.lg.jp/prefg/040300/caremane-test/d00221042_d/fil/mondai.pdf" target="_blank" rel="noopener">問題{もんだい}PDF（和歌山県{わかやまけん}の公開{こうかい}ページ）</a></div>
+  <div class="foot">
+    <span id="syncNote" class="f">学習{がくしゅう}記録{きろく}はこの端末{たんまつ}に保存{ほぞん}しています</span>
+    <button class="link f" id="reset">記録{きろく}をリセット</button>
+  </div>
+</section>
+
+<section id="quiz" hidden>
+  <div class="qbar">
+    <button class="link f" id="back">← もどる</button>
+    <div class="track"><i id="qprog"></i></div>
+    <span id="qpos"></span>
+  </div>
+  <p class="modebar" id="modebar" hidden></p>
+  <article class="card qcard">
+    <p class="tag" id="qtag"></p>
+    <div class="case" id="qcase" hidden></div>
+    <p class="qno" id="qno"></p>
+    <p class="qtext" id="qtext"></p>
+    <p class="fig" id="qfig" hidden></p>
+    <button class="speak" id="spQ"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="f">問題{もんだい}を読{よ}み上{あ}げる</span></button>
+    <ol class="choices" id="choices"></ol>
+    <button class="btn primary check" id="check" disabled></button>
+      </article>
+
+  <div class="after" id="after" hidden>
+    <div class="card expcard">
+      <div class="stamp" id="stamp" hidden></div>
+      <h3 class="f">解説{かいせつ}</h3>
+      <p class="ans" id="qans"></p>
+      <p id="qexp"></p>
+      <button class="speak" id="spE"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="f">解説{かいせつ}を読{よ}み上{あ}げる</span></button>
+    </div>
+    <div class="card" id="ai">
+      <h3 class="f">AIチューターに聞{き}く</h3>
+      <div class="chips" id="chips">
+        <button class="chip f" data-q="もっとやさしく説明してください">もっとやさしく説明{せつめい}して</button>
+        <button class="chip f" data-q="ほかの選択肢がなぜちがうのか教えてください">ほかの選択肢{せんたくし}はなぜちがうの？</button>
+        <button class="chip f" data-q="覚え方のコツを教えてください">覚{おぼ}え方{かた}のコツ</button>
+        <button class="chip f" data-q="この知識はケアマネジャーの仕事でどう役立ちますか">仕事{しごと}でどう役立{やくだ}つ？</button>
+      </div>
+      <div class="chat" id="chat"></div>
+      <form class="aiform" id="aiForm">
+        <textarea id="aiIn" rows="2" placeholder="わからないことを書いてください" aria-label="AIチューターへの質問"></textarea>
+        <button class="btn primary f" type="submit" id="aiSend">送{おく}る</button>
+      </form>
+      <p class="ainote f" id="aiNote">AIの説明{せつめい}はまちがうこともあります。大事{だいじ}なことはテキストでも確認{かくにん}しましょう。</p>
+    </div>
+    <div class="nav2"><button class="btn org" id="toNote"></button><button class="btn primary" id="next"></button></div>
+  </div>
+</section>
+
+<section id="result" hidden>
+  <div class="card">
+    <h2 id="rTitle"></h2>
+    <p class="score" id="rScoreWrap"><span id="rScore">0</span><small> / <span id="rTotal">0</span><span class="f">問{もん}正解{せいかい}</span></small></p>
+    <p id="rMsg"></p>
+    <p class="rstep" id="rStep" hidden></p>
+    <ul class="rlist" id="rList"></ul>
+    <div class="starts">
+      <button class="btn primary f" id="rNext" hidden></button>
+      <button class="btn org f" id="rRetry">まちがえた問題{もんだい}をもう一度{いちど}</button>
+      <button class="btn primary f" id="rHome">ホームにもどる</button>
+    </div>
+  </div>
+</section>
+
+<section id="note" hidden>
+  <div class="qbar">
+    <button class="link f" id="nBack">← もどる</button>
+    <div class="track" id="bTrackWrap" hidden><i id="bTrack"></i></div>
+    <span id="bPos"></span>
+  </div>
+  <h2 class="ntitle" id="nTitle"></h2>
+  <p class="nlead" id="nLead"></p>
+  <div id="noteList"></div>
+  <article class="card" id="bedCard" hidden>
+    <p class="tag" id="bTag"></p>
+    <p class="qno" id="bNo"></p>
+    <p class="qtext" id="bQ"></p>
+    <ol class="choices plainc" id="bC"></ol>
+    <div id="bAns" hidden>
+      <p class="ans" id="bAnsT"></p>
+      <p id="bExp"></p>
+      <div class="memo show" id="bMemo" hidden></div>
+    </div>
+    <div class="nav2" id="bBtns1"><button class="btn primary f" id="bShow">答{こた}えを見{み}る</button></div>
+    <div class="nav2" id="bBtns2" hidden><button class="btn f" id="bKeep">まだ覚{おぼ}えていない</button><button class="btn primary f" id="bDone">覚{おぼ}えた（ノートから外{はず}す）</button></div>
+  </article>
+</section>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const SUBJ=['介護{かいご}支援{しえん}分野{ぶんや}','保健{ほけん}医療{いりょう}サービスの知識{ちしき}等{とう}','福祉{ふくし}サービスの知識{ちしき}等{とう}'];
+
+let Q=[];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const furi=s=>s.replace(/([々〆ヶ一-鿿]+)\{([^{}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
+const F=s=>furi(esc(s));
+const isA=(q,k)=>Array.isArray(q.a)?q.a.includes(k):q.a===k;
+const aTxt=q=>Array.isArray(q.a)?q.a.map(x=>x+1).join('・'):String(q.a+1);
+const need=q=>Array.isArray(q.a)?q.a.length:1;
+const plain=s=>String(s).replace(/\{[^{}]*\}/g,'');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+document.querySelectorAll('.f').forEach(el=>{el.innerHTML=furi(el.innerHTML)});
+
+let toastT;
+function toast(msg){const t=$('toast');t.innerHTML=F(msg);t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
+
+/* 設定 */
+const set=Object.assign({furi:false,big:false,kai:28},load('cm-set',{}));
+if(![28].includes(set.kai))set.kai=28;
+set.furi=false;
+const DATA={};
+function applySet(){
+  document.documentElement.classList.toggle('nofuri',!set.furi);
+  document.documentElement.classList.toggle('big',!!set.big);
+  $('tFuri').setAttribute('aria-pressed',set.furi);
+  $('tBig').setAttribute('aria-pressed',!!set.big);
+  store('cm-set',set);
+}
+$('tFuri').onclick=()=>{set.furi=!set.furi;applySet()};
+$('tBig').onclick=()=>{set.big=!set.big;applySet()};
+applySet();
+
+/* 学習記録 */
+let prog=load('cm-prog',{});
+let dbDoc=null,saving=Promise.resolve();
+function saveProg(){
+  store('cm-prog',prog);
+  if(dbDoc){const body={q:JSON.parse(JSON.stringify(prog))};saving=saving.then(()=>dbDoc.set(body)).catch(()=>{})}
+}
+(async()=>{
+  if(!window.claude)return;
+  try{
+    const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!d||!u)return;
+    const id=await u.id();if(!id)return;
+    const ref=d.doc('data/users/'+id+'/cmprogress');
+    const snap=await ref.get();
+    let localExtra=false;
+    const r=snap.exists?(snap.data().q||{}):{};
+    for(const k of new Set([...Object.keys(r),...Object.keys(prog)])){
+      const v=r[k];
+      if(v&&typeof v==='object'&&Number.isFinite(+v.n)&&(!prog[k]||+v.n>=prog[k].n))prog[k]={n:+v.n,ok:+v.ok||0,last:v.last?1:0};
+      else if(prog[k])localExtra=true;
+    }
+    dbDoc=ref;
+    $('syncNote').innerHTML=F('学習{がくしゅう}記録{きろく}はあなたのアカウントに保存{ほぞん}しています(ほかの人{ひと}には見{み}えません)');
+    if(localExtra)saveProg();else store('cm-prog',prog);
+    renderHome();
+  }catch(e){}
+})();
+
+function renderHome(){
+  const done=Q.filter(q=>prog[q.id]);
+  const ok=done.filter(q=>prog[q.id].last===1).length;
+  const weak=done.length-ok;
+  $('stDone').textContent=done.length+'/'+Q.length;
+  $('stRate').textContent=done.length?Math.round(ok/done.length*100)+'%':'–';
+  $('stWeak').textContent=weak;
+  document.querySelector('[data-mode=weak]').disabled=!weak;
+  document.querySelector('[data-mode=new]').disabled=done.length===Q.length;
+  renderStudy();
+  $('subjList').innerHTML=SUBJ.map((s,i)=>{
+    const qs=Q.filter(q=>q.s===i),c=qs.filter(q=>prog[q.id]&&prog[q.id].last===1).length;
+    return `<li><button class="sb" data-s="${i}"><span>${F(s)}</span><span class="meter"><i style="width:${qs.length?c/qs.length*100:0}%"></i></span><span class="sc">${c}/${qs.length}</span></button></li>`;
+  }).join('');
+}
+
+
+/* ===== 5ステップ学習 ===== */
+const QBY={};
+let S=Object.assign({sets:[],note:{},nd:{},wait:3,up:0},load('cm-study',{}));
+if(!Array.isArray(S.sets))S.sets=[];if(!S.note||typeof S.note!=='object')S.note={};if(!S.nd||typeof S.nd!=='object')S.nd={};
+let stDoc=null,stSaving=Promise.resolve();
+function saveStudy(){
+  S.up=Date.now();store('cm-study',S);
+  if(stDoc){const b=JSON.parse(JSON.stringify(S));stSaving=stSaving.then(()=>stDoc.set(b)).catch(()=>{})}
+}
+(async()=>{
+  if(!window.claude)return;
+  try{
+    const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!d||!u)return;const id=await u.id();if(!id)return;
+    const ref=d.doc('data/users/'+id+'/cmstudy');const snap=await ref.get();
+    const r=snap.exists?snap.data():null;
+    stDoc=ref;
+    if(r&&Array.isArray(r.sets)&&(+r.up||0)>(S.up||0)){S=Object.assign({sets:[],note:{},nd:{},wait:3,up:0},JSON.parse(JSON.stringify(r)));store('cm-study',S);renderHome()}
+    else if(S.up)saveStudy();
+  }catch(e){}
+})();
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function streak(){
+  let n=0;const d=new Date();
+  const key=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+  if(!S.nd[key(d)])d.setDate(d.getDate()-1);
+  while(S.nd[key(d)]){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+const noteIds=()=>Object.keys(S.note).filter(id=>QBY[id]).sort((a,b)=>(S.note[a].at||0)-(S.note[b].at||0));
+function addNote(q){if(!S.note[q.id]){S.note[q.id]={at:Date.now(),memo:''};saveStudy()}}
+function fmtLeft(ms){const m=Math.ceil(ms/60000);if(m>=60*20){const t=new Date(Date.now()+ms);return (t.getMonth()+1)+'月'+t.getDate()+'日 '+t.getHours()+'時'+String(t.getMinutes()).padStart(2,'0')+'分ごろ'}return m>=60?'あと'+Math.floor(m/60)+'時間'+(m%60?m%60+'分':''):'あと'+m+'分'}
+const STEPN=['','①答{こた}えを見{み}る','②すぐに解{と}く','③もう一度{いちど}解{と}く'];
+function renderStudy(){
+  const opts=['<option value="-1">おまかせ（全科目から）</option>'].concat(SUBJ.map((s,i)=>`<option value="${i}">${esc(plain(s))}</option>`)).join('');
+  const sel=$('nsSubj');const v=sel.value;sel.innerHTML=opts;if(v)sel.value=v;
+  $('nsWait').value=String(S.wait||3);
+  const sets=S.sets.filter(st=>st.qids.every(id=>QBY[id]));
+  $('setList').innerHTML=sets.length?sets.map(st=>{
+    const now=Date.now();let msg='',btn='';
+    if(st.step===1){msg='まず答{こた}えと解説{かいせつ}を読{よ}んで覚{おぼ}えましょう。';btn=STEPN[1]}
+    else if(st.step===2){msg='①がおわりました。忘{わす}れないうちに、すぐ解{と}きましょう。';btn=STEPN[2]}
+    else if(st.step===3){const left=st.t2+st.wait*3600000-now;
+      if(left>0)msg='②の結果{けっか}：'+st.r2.ok+'/'+st.r2.n+'問{もん}正解{せいかい}。③は'+fmtLeft(left)+'に解{と}けます。';
+      else{msg='時間{じかん}がたちました。③もう一度{いちど}解{と}いて、覚{おぼ}えているか確{たし}かめましょう。';btn=STEPN[3]}}
+    else msg='完了{かんりょう}！ ②'+st.r2.ok+'/'+st.r2.n+' → ③'+st.r3.ok+'/'+st.r3.n+'問{もん}正解{せいかい}。まちがえた問題{もんだい}はノートで復習{ふくしゅう}しましょう。';
+    const pills=[1,2,3].map(i=>`<li class="${st.step>i?'done':st.step===i?'now':''}">${['','①','②','③'][i]}</li>`).join('')+`<li class="${st.step>3?'done':''}">④⑤</li>`;
+    return `<div class="set"><div class="sethd"><span>第${st.k}回・${st.s<0?'おまかせ':esc(plain(SUBJ[st.s]))}</span><small>${st.qids.length}問・${new Date(st.c).getMonth()+1}/${new Date(st.c).getDate()}開始</small></div><ol class="mini">${pills}</ol><p class="setmsg">${F(msg)}</p><div class="setbtns">${btn?`<button class="btn primary" data-act="go" data-id="${st.id}">${F(btn)}</button>`:''}<button class="link" data-act="del" data-id="${st.id}">${st.step>3?F('このセットを消{け}す'):F('やめる')}</button></div></div>`;
+  }).join(''):'<p class="empty">'+F('まだセットがありません。下{した}の「新{あたら}しいセットを始{はじ}める」から始{はじ}めましょう。')+'</p>';
+  const nc=noteIds().length;
+  $('noteCount').textContent=nc;$('streak').textContent=streak();
+  $('noteToday').innerHTML=F(nc===0?'まちがえた問題{もんだい}は、自動{じどう}でノートに入{はい}ります。':S.nd[today()]?'今日{きょう}の見直{みなお}しはおわりました。おやすみなさい。':'今夜{こんや}、寝{ね}る前{まえ}にノートを見直{みなお}しましょう。');
+  $('noteBed').disabled=!nc;
+}
+$('nsWait').onchange=()=>{S.wait=+$('nsWait').value;saveStudy()};
+$('nsStart').onclick=()=>{
+  if(!Q.length)return;
+  const s=+$('nsSubj').value;
+  let pool=s<0?Q.slice():Q.filter(q=>q.s===s);
+  const used=new Set(S.sets.flatMap(st=>st.qids));
+  const fresh=pool.filter(q=>!used.has(q.id)&&!prog[q.id]);
+  const rest=pool.filter(q=>!fresh.includes(q));
+  pool=shuffle(fresh).concat(shuffle(rest)).slice(0,10).sort((a,b)=>a.n-b.n);
+  const st={id:'s'+Date.now(),k:set.kai,s,qids:pool.map(q=>q.id),step:1,wait:+$('nsWait').value||3,c:Date.now(),t2:0,r2:null,r3:null};
+  S.sets.unshift(st);S.wait=st.wait;saveStudy();runSet(st);
+};
+let delArm=null;
+$('setList').onclick=e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const st=S.sets.find(x=>x.id===b.dataset.id);if(!st)return;
+  if(b.dataset.act==='go')runSet(st);
+  else{ if(delArm!==st.id){delArm=st.id;b.innerHTML=F('もう一度{いちど}押{お}すと消{け}えます');setTimeout(()=>{delArm=null;renderStudy()},4000);return}
+    S.sets=S.sets.filter(x=>x!==st);delArm=null;saveStudy();renderStudy()}
+};
+function runSet(st){
+  const list=st.qids.map(id=>QBY[id]).filter(Boolean);
+  const mode=st.step===1?'look':st.step===2?'s2':'s3';
+  run={list:mode==='look'?list:shuffle(list),i:0,res:[],mode,set:st};show('quiz');showQ();
+}
+/* ノート */
+let bed={ids:[],i:0};
+function openNote(){
+  bed={ids:[],i:0};
+  $('nTitle').innerHTML=F('④ 復習{ふくしゅう}ノート');
+  $('nLead').innerHTML=F('まちがえた問題{もんだい}がたまっていきます。正解{せいかい}と、覚{おぼ}えるためのメモを自分{じぶん}の言葉{ことば}で書{か}いておきましょう。');
+  $('bedCard').hidden=true;$('bTrackWrap').hidden=true;$('bPos').textContent='';
+  const ids=noteIds();
+  $('noteList').innerHTML=ids.length?ids.map(id=>{const q=QBY[id],t=plain(q.q);return `<div class="card nitem" data-id="${esc(id)}"><p class="meta">第${q.k}回 問題${q.n}・${F(SUBJ[q.s])}</p><p class="nq">${F(q.q)}</p><p class="na">${F('正解{せいかい}：')}${aIdx(q).map(i=>(i+1)+'. '+F(q.c[i])).join('<br>')}</p><details><summary>${F('解説{かいせつ}を見{み}る')}</summary><p>${F(q.e)}</p></details><textarea placeholder="覚えるためのメモ（例：更新認定は原則12か月）" aria-label="メモ">${esc(S.note[id].memo||'')}</textarea><div class="row"><span class="meta">${F('メモは自動{じどう}で保存{ほぞん}されます')}</span><button class="link" data-rm="1">${F('ノートから外{はず}す')}</button></div></div>`}).join(''):'<p class="empty">'+F('ノートはまだ空{から}です。学習{がくしゅう}セットの②③でまちがえると、ここに入{はい}ります。')+'</p>';
+  $('noteList').hidden=false;show('note');
+}
+let memoT;
+$('noteList').addEventListener('input',e=>{const t=e.target.closest('textarea');if(!t)return;const id=t.closest('.nitem').dataset.id;if(!S.note[id])return;S.note[id].memo=t.value.slice(0,1000);clearTimeout(memoT);memoT=setTimeout(saveStudy,800)});
+$('noteList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const it=b.closest('.nitem');delete S.note[it.dataset.id];saveStudy();it.remove();if(!noteIds().length)openNote()});
+function openBed(){
+  const ids=noteIds();if(!ids.length)return;
+  bed={ids,i:0};
+  $('nTitle').innerHTML=F('⑤ 寝{ね}る前{まえ}のノート');
+  $('nLead').innerHTML=F('問題{もんだい}を見{み}て答{こた}えを思{おも}い出{だ}してから、「答{こた}えを見{み}る」を押{お}しましょう。');
+  $('noteList').hidden=true;$('bedCard').hidden=false;$('bTrackWrap').hidden=false;show('note');showBed();
+}
+const aIdx=q=>Array.isArray(q.a)?q.a:[q.a];
+function showBed(){
+  const q=QBY[bed.ids[bed.i]];
+  $('bPos').textContent=(bed.i+1)+' / '+bed.ids.length;$('bTrack').style.width=(bed.i/bed.ids.length*100)+'%';
+  $('bTag').innerHTML=F(SUBJ[q.s]);$('bNo').textContent='第'+q.k+'回 問題 '+q.n;
+  $('bQ').innerHTML=F(q.q);
+  $('bC').innerHTML=q.c.map((c,k)=>`<li><div class="ch"><span class="no">${k+1}</span><span>${F(c)}</span></div></li>`).join('');
+  $('bAns').hidden=true;$('bBtns1').hidden=false;$('bBtns2').hidden=true;window.scrollTo(0,0);
+}
+$('bShow').onclick=()=>{
+  const q=QBY[bed.ids[bed.i]];
+  document.querySelectorAll('#bC .ch').forEach((c,i)=>c.classList.add(isA(q,i)?'right':'dim'));
+  $('bAnsT').innerHTML=F('正解{せいかい}は '+aTxt(q)+' 番{ばん}です。');$('bExp').innerHTML=F(q.e);
+  const m=S.note[q.id]&&S.note[q.id].memo;$('bMemo').hidden=!m;$('bMemo').textContent=m?'メモ：'+m:'';
+  $('bAns').hidden=false;$('bBtns1').hidden=true;$('bBtns2').hidden=false;
+};
+function bedNext(remove){
+  const id=bed.ids[bed.i];if(remove){delete S.note[id]}
+  bed.i++;
+  if(bed.i<bed.ids.length){if(remove)saveStudy();showBed();return}
+  S.nd[today()]=1;saveStudy();
+  $('bTrack').style.width='100%';
+  toast('今日{きょう}の見直{みなお}しおわり！ '+streak()+'日{にち}連続{れんぞく}です');
+  renderHome();show('home');
+}
+$('bKeep').onclick=()=>bedNext(false);$('bDone').onclick=()=>bedNext(true);
+$('noteOpen').onclick=openNote;$('noteBed').onclick=openBed;
+$('nBack').onclick=()=>{renderHome();show('home')};
+setInterval(()=>{if(!$('home').hidden)renderStudy()},60000);
+
+/* 画面切り替え */
+function show(id){for(const s of ['home','quiz','result','note'])$(s).hidden=s!==id;stopSpeak();window.scrollTo(0,0)}
+
+let run={list:[],i:0,res:[]},cur=null,picked=-1,chat=[],busy=false,sel=new Set();
+function start(mode,s){
+  let pool;
+  if(mode==='subj')pool=Q.filter(q=>q.s===s);
+  else if(mode==='weak')pool=Q.filter(q=>prog[q.id]&&prog[q.id].last===0);
+  else if(mode==='new')pool=Q.filter(q=>!prog[q.id]);
+  else if(mode==='list')pool=s;
+  else pool=Q.slice();
+  if(!pool.length){toast(mode==='weak'?'苦手{にがて}な問題{もんだい}はありません':'問題{もんだい}がありません');return}
+  if(mode==='rand'||mode==='weak')pool=shuffle(pool);else pool=pool.slice().sort((x,y)=>x.n-y.n);
+  if(mode==='rand')pool=pool.slice(0,10);
+  run={list:pool,i:0,res:[],mode:'free'};show('quiz');showQ();
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>start(b.dataset.mode));
+$('subjList').onclick=e=>{const b=e.target.closest('.sb');if(b)start('subj',+b.dataset.s)};
+
+function showQ(){
+  cur=run.list[run.i];picked=-1;chat=[];
+  $('qpos').textContent=(run.i+1)+' / '+run.list.length;
+  $('qprog').style.width=(run.i/run.list.length*100)+'%';
+  $('qtag').innerHTML=F(SUBJ[cur.s]);
+  $('qcase').hidden=!cur.case;$('qcase').innerHTML=cur.case?F(cur.case):'';
+  $('qno').innerHTML=esc('問題 '+cur.n)+'<span class="need">'+F(need(cur)+'つ選{えら}ぶ')+'</span>';
+  $('qtext').innerHTML=F(cur.q)+(cur.note?'<span class="qnote">'+F(cur.note)+'</span>':'');
+  $('qfig').hidden=!cur.fig;
+  if(cur.fig)$('qfig').innerHTML=F('この問題{もんだい}は図{ず}を見{み}て答{こた}えます。')+' <a href="https://www.sssc.or.jp/kaigo/past_exam/pdf/no'+cur.k+'/'+esc(cur.fig)+'" target="_blank" rel="noopener">'+F('試験{しけん}センターの問題{もんだい}PDFで図{ず}を見{み}る')+'</a>';
+  $('choices').innerHTML=cur.c.map((c,k)=>`<li><button class="ch" data-k="${k}"><span class="no">${k+1}</span><span>${F(c)}</span></button></li>`).join('');
+  sel=new Set();$('check').hidden=false;updCheck();
+  $('stamp').hidden=true;$('after').hidden=true;$('chat').innerHTML='';$('aiIn').value='';
+  const MB={look:'①答{こた}えを見{み}る ―― 正解{せいかい}と解説{かいせつ}を読{よ}んで覚{おぼ}えましょう',s2:'②すぐに解{と}く ―― さっき見{み}た問題{もんだい}です',s3:'③時間{じかん}をおいて解{と}く ―― 覚{おぼ}えているかな？'};
+  $('modebar').hidden=!MB[run.mode];$('modebar').className='modebar'+(run.mode==='look'?' o':'');if(MB[run.mode])$('modebar').innerHTML=F(MB[run.mode]);
+  noteBtn();
+  if(run.mode==='look')reveal();
+  stopSpeak();window.scrollTo(0,0);
+}
+function noteBtn(){$('toNote').innerHTML=F(S.note[cur.id]?'ノートに入{はい}っています ✓':'ノートに入{い}れる');$('toNote').disabled=!!S.note[cur.id]}
+$('toNote').onclick=()=>{addNote(cur);noteBtn()};
+function updCheck(){
+  const n=need(cur),k=sel.size;
+  $('check').disabled=k!==n;
+  $('check').innerHTML=F(k===n?'答{こた}え合{あ}わせ（'+[...sel].sort().map(x=>x+1).join('・')+'）':k>n?'選{えら}びすぎです（'+n+'つ選{えら}んでください）':'あと'+(n-k)+'つ選{えら}んでください');
+}
+function reveal(){
+  picked=aIdx(cur).slice();$('check').hidden=true;
+  document.querySelectorAll('.ch').forEach((b,i)=>{b.disabled=true;b.classList.add(isA(cur,i)?'right':'dim')});
+  $('qans').innerHTML=F('正解{せいかい}は '+aTxt(cur)+' 番{ばん}です。');
+  $('qexp').innerHTML=F(cur.e);
+  $('next').innerHTML=F(run.i===run.list.length-1?'①をおわる':'次{つぎ}の問題{もんだい}へ');
+  $('after').hidden=false;$('qprog').style.width=((run.i+1)/run.list.length*100)+'%';
+}
+function toggle(k){if(picked!==-1||!cur||k>=cur.c.length)return;sel.has(k)?sel.delete(k):sel.add(k);
+  document.querySelectorAll('#choices .ch').forEach((b,i)=>{b.classList.toggle('sel',sel.has(i));b.setAttribute('aria-pressed',sel.has(i))});updCheck()}
+$('choices').onclick=e=>{const b=e.target.closest('.ch');if(b)toggle(+b.dataset.k)};
+$('check').onclick=()=>{if(sel.size===need(cur))answer([...sel].sort())};
+
+function answer(ks){
+  if(picked!==-1)return;picked=ks;$('check').hidden=true;
+  const A=aIdx(cur);const ok=ks.length===A.length&&ks.every(k=>A.includes(k));
+  document.querySelectorAll('#choices .ch').forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');const s=ks.includes(i);if(isA(cur,i))b.classList.add(s?'right':'miss');else if(s)b.classList.add('wrong');else b.classList.add('dim')});
+  const p=prog[cur.id]||{n:0,ok:0,last:0};p.n++;if(ok)p.ok++;p.last=ok?1:0;prog[cur.id]=p;saveProg();
+  run.res.push({q:cur,ok});
+  if(!ok&&(run.mode==='s2'||run.mode==='s3'))addNote(cur);
+  noteBtn();
+  const st=$('stamp');st.className='stamp'+(ok?'':' x');st.innerHTML=ok?'<b>○</b>'+F('正解{せいかい}'):'<b>×</b>'+F('ざんねん');st.hidden=false;
+  $('qans').innerHTML=F('正解{せいかい}は '+aTxt(cur)+' 番{ばん}です。')+(ok?'':' '+F('あなたの答{こた}えは '+ks.map(x=>x+1).join('・')+' 番{ばん}でした。（点線{てんせん}の枠{わく}は、選{えら}ばなかった正解{せいかい}です）'));
+  $('qexp').innerHTML=F(cur.e);
+  $('next').innerHTML=F(run.i===run.list.length-1?'結果{けっか}を見{み}る':'次{つぎ}の問題{もんだい}へ');
+  $('after').hidden=false;
+  $('qprog').style.width=((run.i+1)/run.list.length*100)+'%';
+}
+$('next').onclick=()=>{if(run.i<run.list.length-1){run.i++;showQ();return}
+  const st=run.set;
+  if(st&&run.mode==='look'){st.step=2;saveStudy()}
+  else if(st&&run.mode==='s2'){st.step=3;st.t2=Date.now();st.r2={ok:run.res.filter(r=>r.ok).length,n:run.res.length};saveStudy()}
+  else if(st&&run.mode==='s3'){st.step=4;st.r3={ok:run.res.filter(r=>r.ok).length,n:run.res.length};saveStudy()}
+  showResult()};
+$('back').onclick=()=>{renderHome();show('home')};
+
+function showResult(){
+  const st=run.set,m=run.mode;
+  $('rTitle').innerHTML=F(m==='look'?'①おわり':m==='s2'?'②おわり':m==='s3'?'③おわり・セット完了{かんりょう}':'おつかれさまでした');
+  $('rNext').hidden=m!=='look';$('rStep').hidden=m==='free';$('rScoreWrap').hidden=m==='look';
+  if(m==='look'){
+    $('rMsg').innerHTML='';$('rList').innerHTML='';$('rRetry').hidden=true;
+    $('rStep').innerHTML=F('答{こた}えを見{み}て覚{おぼ}えました。忘{わす}れないうちに、同{おな}じ問題{もんだい}を②すぐに解{と}いてみましょう。');
+    $('rNext').innerHTML=F('②すぐに解{と}く');show('result');return;
+  }
+  const ok=run.res.filter(r=>r.ok).length,n=run.res.length,rate=ok/n;
+  const wrong=n-ok;
+  if(m==='s2')$('rStep').innerHTML=F((wrong?'まちがえた'+wrong+'問{もん}はノートに入{い}れました。':'全問{ぜんもん}正解{せいかい}です！')+'③は'+fmtLeft(st.wait*3600000)+'に解{と}けます。ホームの学習{がくしゅう}セットから始{はじ}めてください。');
+  if(m==='s3')$('rStep').innerHTML=F((wrong?'まちがえた'+wrong+'問{もん}はノートに入{い}れました。':'全問{ぜんもん}覚{おぼ}えていました！')+'ノートは毎日{まいにち}、寝{ね}る前{まえ}に見直{みなお}しましょう。');
+  $('rScore').textContent=ok;$('rTotal').textContent=n;
+  $('rMsg').innerHTML=F(rate===1?'全問{ぜんもん}正解{せいかい}です。すばらしい！':rate>=.6?'よくできました。まちがえた問題{もんだい}をもう一度{いちど}見直{みなお}しましょう。':'少{すこ}しずつで大丈夫{だいじょうぶ}です。解説{かいせつ}とAIチューターで復習{ふくしゅう}しましょう。');
+  $('rList').innerHTML=run.res.map(r=>{const t=plain(r.q.q);return `<li class="${r.ok?'o':'x'}"><span class="mk">${r.ok?'○':'×'}</span><span><b>問題${r.q.n}</b> ${esc(t.length>40?t.slice(0,40)+'…':t)}</span></li>`}).join('');
+  $('rRetry').hidden=ok===n||m!=='free';
+  show('result');
+}
+$('rRetry').onclick=()=>start('list',run.res.filter(r=>!r.ok).map(r=>r.q));
+$('rHome').onclick=()=>{renderHome();show('home')};
+$('rNext').onclick=()=>{if(run.set)runSet(run.set)};
+
+let armed=false;
+$('reset').onclick=()=>{
+  if(!armed){armed=true;$('reset').innerHTML=F('本当{ほんとう}に消{け}す場合{ばあい}はもう一度{いちど}押{お}す');setTimeout(()=>{armed=false;$('reset').innerHTML=F('記録{きろく}をリセット')},4000);return}
+  armed=false;prog={};saveProg();S={sets:[],note:{},nd:{},wait:3,up:0};saveStudy();renderHome();$('reset').innerHTML=F('記録{きろく}をリセット');toast('記録{きろく}を消{け}しました');
+};
+
+/* 読み上げ */
+let ttsP=window.claude?claude.use('tts').catch(()=>null):Promise.resolve(null),speakingBtn=null;
+function fallbackSpeak(text,done){
+  if(!('speechSynthesis' in window))return false;
+  const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=.9;u.onend=u.onerror=done;
+  speechSynthesis.cancel();speechSynthesis.speak(u);return true;
+}
+function stopSpeak(){
+  ttsP.then(t=>{try{t&&t.stop()}catch(e){}});
+  try{speechSynthesis.cancel()}catch(e){}
+  if(speakingBtn){speakingBtn.classList.remove('on');speakingBtn=null}
+}
+async function speak(text,btn){
+  if(speakingBtn===btn){stopSpeak();return}
+  stopSpeak();speakingBtn=btn;btn.classList.add('on');
+  const done=()=>{if(speakingBtn===btn){btn.classList.remove('on');speakingBtn=null}};
+  const t=await Promise.race([ttsP,new Promise(r=>setTimeout(()=>r(null),1500))]);
+  if(t){
+    try{await t.speak(text,{language:'ja'});done();return}
+    catch(e){if(!(e&&(e.code==='not_granted'||e.code==='unavailable'))){done();return}ttsP=Promise.resolve(null)}
+  }
+  if(!fallbackSpeak(text,done)){done();toast('この端末{たんまつ}では読{よ}み上{あ}げが使{つか}えません')}
+}
+$('spQ').onclick=()=>speak(((cur.case?plain(cur.case)+'。':'')+'問題'+cur.n+'。'+plain(cur.q)).slice(0,1700)+'。'+cur.c.map((c,k)=>(k+1)+'番、'+plain(c)).join('。'),$('spQ'));
+$('spE').onclick=()=>speak('正解は'+aTxt(cur)+'番です。'+plain(cur.e),$('spE'));
+
+/* AIチューター */
+if(!window.claude)$('ai').hidden=true;
+const sampleP=window.claude?claude.use('sample').catch(()=>null):Promise.resolve(null);
+function aiOff(){
+  if(!window.claude){$('ai').hidden=true;return}
+  $('chips').hidden=true;$('aiForm').hidden=true;
+  $('aiNote').innerHTML=F('AIチューターは、Claudeにログインしてこのページを開{ひら}いたときに使{つか}えます。');
+}
+sampleP.then(s=>{if(!s)aiOff()});
+const SYS='あなたはケアマネジャー試験（介護支援専門員実務研修受講試験）の勉強を手伝う「AIチューター」です。相手は介護や医療の現場で働きながら受験をめざす人です。\n・わかりやすい日本語で、短い文で答えてください。\n・300字くらいまでにしてください。箇条書きは「・」を使い、#や**などの記号は使わないでください。\n・内容は正確にしてください。この問題は令和7年度の試験です。法律・基準・数字で自信がないときや、その後の改正の可能性があるときは「最新の法令やテキストで確認しましょう」と書いてください。\n・試験の問題に関係のない質問には、やさしく試験の勉強に話をもどしてください。';
+const FURI='・すべての漢字のすぐ後ろに{ }でふりがなを付けてください。例：介護{かいご}、保険者{ほけんしゃ}、食{た}べる';
+function bubble(cls,html){const d=document.createElement('div');d.className='bub '+cls;d.innerHTML=html;$('chat').appendChild(d);return d}
+async function ask(text){
+  text=text.trim();if(busy||!text||!cur)return;
+  const sample=await sampleP;if(!sample){aiOff();return}
+  busy=true;$('aiSend').disabled=true;
+  const q=cur;
+  chat.push({role:'user',content:text});
+  bubble('me',esc(text));
+  const b=bubble('ai',F('考{かんが}え中{ちゅう}…'));
+  const ctx=SYS+'\n\n【出典】第'+q.k+'回介護支援専門員実務研修受講試験 問題'+q.n+(q.case?'\n【事例】'+plain(q.case):'')+'\n【問題】'+plain(q.q)+'\n'+q.c.map((c,k)=>(k+1)+'. '+plain(c)).join('\n')+'\n【正解】'+aTxt(q)+'\n【この人の答え】'+(Array.isArray(picked)?picked.map(x=>x+1).join('・'):'まだ答えていない')+'\n【解説】'+plain(q.e);
+  const msgs=chat.map((m,i)=>i===0?{role:'user',content:ctx+'\n\n【質問】'+m.content}:m);
+  try{
+    const r=await sample(msgs,{cache:false,onText:({text})=>{if(cur===q)b.innerHTML=F(text)}});
+    b.innerHTML=F(r.text);chat.push({role:'assistant',content:r.text});
+  }catch(e){
+    chat.pop();
+    const c=e&&e.code;
+    b.innerHTML=F(c==='rate_limited'?'いま混{こ}み合{あ}っています。少{すこ}し待{ま}ってから、もう一度{いちど}送{おく}ってください。':c==='not_granted'?'AIの利用{りよう}が許可{きょか}されていません。':'うまく答{こた}えられませんでした。もう一度{いちど}送{おく}ってください。');
+    if(c==='not_granted')aiOff();
+  }
+  busy=false;$('aiSend').disabled=false;
+}
+$('chips').onclick=e=>{const c=e.target.closest('.chip');if(c)ask(c.dataset.q)};
+$('aiForm').onsubmit=e=>{e.preventDefault();const v=$('aiIn').value;$('aiIn').value='';ask(v)};
+$('aiIn').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('aiForm').requestSubmit()}};
+
+document.addEventListener('keydown',e=>{
+  if($('quiz').hidden||e.target.closest('textarea'))return;
+  if(picked===-1&&/^[1-5]$/.test(e.key))toggle(+e.key-1);
+  else if(picked===-1&&e.key==='Enter'&&!e.target.closest('button')&&!$('check').disabled)$('check').click();
+  else if(picked!==-1&&e.key==='Enter'&&!e.target.closest('button'))$('next').click();
+});
+
+document.querySelectorAll('[data-mode]').forEach(b=>b.disabled=true);
+const EMBED=[{"k":28,"n":1,"s":0,"a":[2,3],"q":"日本の社会保険制度について適切なものはどれか。2つ選べ。","c":["営利企業が保険者となる。","公的扶助と比較して、救貧的機能が強い。","制度への加入手続をとらない者や保険料を納付しない者は、給付を受けられないことがある。","税方式と比較して、給付と負担の関係が明確である。","介護保険は、職域保険に位置付けられる。"],"e":"社会保険は保険料を払った人が給付を受ける仕組みなので、加入や保険料の納付がないと給付を受けられないことがあり（3）、税方式より給付と負担の関係が明確です（4）。保険者は国・市町村・公法人などで営利企業ではありません（1）。社会保険は貧困を防ぐ「防貧」の機能が中心で、救貧は公的扶助（生活保護）の役割です（2）。介護保険は市町村を保険者とする地域保険です（5）。"},{"k":28,"n":2,"s":0,"a":[0,1,2],"q":"共生社会の実現を推進するための認知症基本法について正しいものはどれか。3つ選べ。","c":["すべての認知症の人が、自らの意思によって日常生活及び社会生活を営むことができるようにすることは、基本理念の一つである。","良質かつ適切な保健医療サービス及び福祉サービスが切れ目なく提供されることは、基本理念の一つである。","地方公共団体は、その地域の状況に応じた認知症施策を総合的かつ計画的に推進する責務を有する。","都道府県は、都道府県認知症施策推進計画の案を作成しようとするときは、あらかじめ、その都道府県内の市町村の意見を聴かなければならない。","市町村認知症施策推進計画は、地域医療構想と一体のものとして策定されなければならない。"],"e":"認知症基本法（2024年施行）は、認知症の人が自らの意思で生活できること（1）や、保健医療・福祉サービスが切れ目なく提供されること（2）などを基本理念とし、地方公共団体に地域の状況に応じた施策の責務を定めています（3）。都道府県計画の案を作るときに聴くのは、認知症の人や家族などの意見です（努力義務）（4）。市町村計画は、市町村介護保険事業計画などとの調和が求められるもので、地域医療構想と一体ではありません（5）。"},{"k":28,"n":3,"s":0,"a":[1,2,3],"q":"介護保険法第4条に定める「国民の努力及び義務」として正しいものはどれか。3つ選べ。","c":["高齢者の福祉の増進のため、その生活を支える事業を営むよう努める。","自ら要介護状態となることを予防するよう努める。","要介護状態となった場合においても、その有する能力の維持向上に努める。","介護保険事業に要する費用を公平に負担する。","認知症に関する知識の普及及び啓発に努める。"],"e":"介護保険法第4条は、国民は自ら要介護状態となることを予防するため健康の保持増進に努めること（2）、要介護状態になっても能力の維持向上に努めること（3）、共同連帯の理念にもとづき費用を公平に負担すること（4）を定めています。認知症に関する知識の普及・啓発は国や地方公共団体の努力義務（第5条の2）です（5）。"},{"k":28,"n":4,"s":0,"a":[2,3,4],"q":"介護保険に関する市町村の事務について正しいものはどれか。3つ選べ。","c":["地域における医療及び介護を総合的に確保するための基本的な方針（総合確保方針）を定めなければならない。","介護保険事業に係る保険給付の円滑な実施を確保するための基本的な指針（基本指針）を定めなければならない。","介護保険に関する収入及び支出について、特別会計を設けなければならない。","介護報酬の審査及び支払いを国民健康保険団体連合会に委託することができる。","普通徴収の方法によって徴収する保険料の納期は、条例で定める。"],"e":"市町村は介護保険の特別会計を設け（3）、介護報酬の審査・支払いを国保連に委託でき（4）、普通徴収の保険料の納期を条例で定めます（5）。総合確保方針（1）と基本指針（2）は、国（厚生労働大臣）が定めるものです。"},{"k":28,"n":5,"s":0,"a":[1,2,4],"q":"介護支援専門員について正しいものはどれか。3つ選べ。","c":["介護支援専門員証の有効期間は、10年である。","登録をしている都道府県以外の指定居宅介護支援事業者の業務に従事するときは、登録の移転の申請をすることができる。","その業務を行うに当たり、関係者から請求があったときは、介護支援専門員証を提示しなければならない。","理由がある場合には、その名義を他人に使用させることができる。","登録が消除された場合には、速やかに、介護支援専門員証をその交付を受けた都道府県知事に返納しなければならない。"],"e":"他の都道府県の事業所で働くときは登録の移転を申請でき（2）、関係者から請求があれば介護支援専門員証を提示し（3）、登録が消除されたら証を交付した知事に返納します（5）。介護支援専門員証の有効期間は5年です（1）。名義を他人に使用させることは、理由があっても禁止されています（4）。"},{"k":28,"n":6,"s":0,"a":[0,1,2],"q":"指定地域密着型サービス事業者について正しいものはどれか。3つ選べ。","c":["市町村長は、事業者の指定をしようとするときは、あらかじめその旨を都道府県知事に届け出なければならない。","市町村長は、事業者の指定をしたときは、当該事業者の名称などを公示しなければならない。","サービスに従事する従業者に係る基準は、市町村の条例で定める。","事業者の指定は、毎年更新を受けなければ、その効力を失う。","事業者に対する立入検査の権限を持つのは、都道府県知事である。"],"e":"地域密着型サービスは市町村長が指定し、指定の前に都道府県知事へ届け出て（1）、指定したら名称などを公示します（2）。従業者や設備・運営の基準は市町村の条例で定めます（3）。指定の有効期間は6年です（4）。立入検査など指導監督の権限は市町村長にあります（5）。"},{"k":28,"n":7,"s":0,"a":[3,4],"q":"特定入所者介護サービス費（補足給付）について正しいものはどれか。2つ選べ。","c":["生活保護受給者は、支給対象者に含まれない。","短期入所生活介護は、対象となるサービスではない。","地域密着型介護老人福祉施設入所者生活介護は、対象となるサービスではない。","食費は、支給対象に含まれる。","居住費は、支給対象に含まれる。"],"e":"補足給付は、低所得の人の施設利用やショートステイの食費（4）と居住費（滞在費）（5）の負担を軽くする給付です。生活保護受給者も対象で（1）、短期入所生活介護（2）や地域密着型介護老人福祉施設（3）も対象サービスに含まれます。"},{"k":28,"n":8,"s":0,"a":[0,1,3],"q":"介護保険法に定める都道府県介護保険事業支援計画について正しいものはどれか。3つ選べ。","c":["都道府県高齢者居住安定確保計画との調和が保たれたものでなければならない。","医療計画との整合性の確保が図られたものでなければならない。","地域支援事業の量の見込みを定めるものとする。","介護支援専門員の確保及び資質の向上に資する事業に関する事項について定めるよう努めるものとする。","日常生活圏域ごとの認知症対応型共同生活介護に係る必要利用定員総数を定めるものとする。"],"e":"都道府県介護保険事業支援計画は、高齢者居住安定確保計画との調和（1）や医療計画との整合性（2）が求められ、介護支援専門員の確保・資質向上の事項を定めるよう努めます（4）。地域支援事業の量の見込み（3）や、日常生活圏域ごとのグループホームの必要利用定員総数（5）は、市町村介護保険事業計画で定めるものです。"},{"k":28,"n":9,"s":0,"a":[1,2,3],"q":"介護保険における第1号被保険者の保険料について正しいものはどれか。3つ選べ。","c":["被保険者は、普通徴収と特別徴収のいずれかを選択することができる。","保険料率は、おおむね3年を通じ財政の均衡を保つことができるものでなければならない。","所得段階別定額保険料である。","市町村が条例で定める。","生活保護受給者の場合は、免除される。"],"e":"第1号被保険者の保険料率は市町村が条例で定め（4）、所得段階別の定額保険料で（3）、おおむね3年間（計画期間）を通じて財政の均衡が保てるように設定します（2）。徴収方法は年金額（年18万円以上は特別徴収）で決まり、本人が選ぶことはできません（1）。生活保護受給者も保険料を負担し、生活扶助で賄われます（5）。"},{"k":28,"n":10,"s":0,"a":[1,4],"q":"介護保険の第2号被保険者について正しいものはどれか。2つ選べ。","c":["被保険者資格の取得には、市町村への届出が必要となる。","保険給付の対象者は、特定疾病を原因として要支援・要介護状態にある者である。","児童福祉法に規定する医療型障害児入所施設の入所者は、被保険者となる。","市町村の区域内に住所を有する者の保険料は、介護保険の保険者である当該市町村が徴収する。","医療保険加入者でなくなった日から、被保険者資格を喪失する。"],"e":"第2号被保険者が給付を受けられるのは、特定疾病が原因で要支援・要介護になった場合です（2）。医療保険加入者でなくなった日から資格を失います（5）。資格は40歳になると届出なしで当然に取得し（1）、医療型障害児入所施設などの入所者は適用除外です（3）。保険料は医療保険者が医療保険料と一緒に徴収します（4）。"},{"k":28,"n":11,"s":0,"a":[0,1,3],"q":"介護保険の財政安定化基金について正しいものはどれか。3つ選べ。","c":["都道府県が設置する。","市町村からの財政安定化基金拠出金の財源は、第1号被保険者の保険料である。","財源には、第2号被保険者の保険料も充当する。","市町村は、介護保険財政に不足が見込まれる場合に活用することができる。","財政安定化基金から貸付けを受けた市町村は、貸付けを受けた年度内に返済しなければならない。"],"e":"財政安定化基金は都道府県が設置し（1）、国・都道府県・市町村が3分の1ずつ負担します。市町村の拠出金の財源は第1号保険料で（2）、第2号保険料は充当しません（3）。保険料の収納不足や給付の増加で財政が不足するときに交付・貸付を受けられ（4）、貸付金は次の計画期間に分割して返済します（5）。"},{"k":28,"n":12,"s":0,"a":[1,4],"q":"介護予防・日常生活支援総合事業の一般介護予防事業に含まれるものとして正しいものはどれか。2つ選べ。","c":["権利擁護業務","介護予防把握事業","認知症総合支援事業","介護給付等費用適正化事業","地域リハビリテーション活動支援事業"],"e":"一般介護予防事業は、介護予防把握事業（2）、介護予防普及啓発事業、地域介護予防活動支援事業、一般介護予防事業評価事業、地域リハビリテーション活動支援事業（5）の5つです。権利擁護業務（1）と認知症総合支援事業（3）は包括的支援事業、介護給付等費用適正化事業（4）は任意事業です。"},{"k":28,"n":13,"s":0,"a":[0,2,4],"q":"介護サービス情報の公表制度における居宅介護支援に係る公表項目として正しいものはどれか。3つ選べ。","c":["要介護認定等の申請に係る援助の取組の状況","介護と看護の連携の状況","サービス担当者会議の開催等の状況","ターミナルケアの質の確保のための取組の状況","公正・中立な居宅介護支援のための取組の状況"],"e":"居宅介護支援の公表項目には、要介護認定等の申請に係る援助（1）、サービス担当者会議の開催等（3）、公正・中立な居宅介護支援のための取組（5）などがあります。介護と看護の連携（2）やターミナルケアの質の確保（4）は、施設や訪問看護などほかのサービスの項目です。"},{"k":28,"n":14,"s":0,"a":[0,2,3],"q":"介護保険審査会について正しいものはどれか。3つ選べ。","c":["都道府県に設置される。","審査請求は、口頭ではなく、文書で行わなければならない。","審査を行う場合、原処分をした市町村及びその他の利害関係人に通知しなければならない。","必要があると認めるときは、関係人に出頭を命じて審問することができる。","都道府県知事の指揮監督の下で裁決を行う。"],"e":"介護保険審査会は都道府県に置かれ（1）、審査請求を受けたら原処分をした市町村などに通知し（3）、必要なら関係人に出頭を命じて審問できます（4）。審査請求は文書でも口頭でもできます（2）。審査会は第三者機関として独立して審理・裁決するもので、知事の指揮監督は受けません（5）。"},{"k":28,"n":15,"s":0,"a":[0,1,3],"q":"介護保険法で定める国民健康保険団体連合会が行う業務として正しいものはどれか。3つ選べ。","c":["介護給付費等審査委員会の設置","市町村から委託を受けて行う第三者行為求償事務","介護給付費交付金の交付","指定居宅サービス事業者に対する必要な指導及び助言","福祉用具貸与の種目の指定"],"e":"国保連は、介護給付費等審査委員会を設置して審査・支払いを行い（1）、市町村の委託で第三者行為求償事務を行い（2）、苦情処理にもとづいて事業者に指導・助言を行います（4）。介護給付費交付金の交付は社会保険診療報酬支払基金（3）、福祉用具貸与の種目は厚生労働大臣が定めます（5）。"},{"k":28,"n":16,"s":0,"a":[0,1],"q":"要介護認定の認定調査について正しいものはどれか。2つ選べ。","c":["新規認定の調査は、市町村が、その職員に行わせるものとする。","新規認定の調査は、市町村から指定市町村事務受託法人に委託することができる。","更新認定の調査は、市町村から地域密着型介護老人福祉施設に委託することができない。","更新認定の調査は、市町村から地域包括支援センターに委託することができない。","更新認定の調査は、市町村から指定居宅介護支援事業者に委託することができない。"],"e":"新規認定の調査は原則として市町村職員が行い（1）、指定市町村事務受託法人には委託できます（2）。更新認定の調査は、地域密着型介護老人福祉施設、地域包括支援センター、指定居宅介護支援事業者、介護保険施設、介護支援専門員などに委託できるので、3・4・5は誤りです。"},{"k":28,"n":17,"s":0,"a":[0,1,2],"q":"要介護認定の有効期間について正しいものはどれか。3つ選べ。","c":["新規認定の場合には、6月間が原則である。","更新認定の場合には、3月間の設定が可能である。","更新認定の場合には、36月間の設定が可能である。","要介護状態区分の変更の認定の場合には、12月間が原則である。","要介護状態区分の変更の認定の場合には、48月間の設定が可能である。"],"e":"新規認定は原則6か月（3〜12か月で設定可能）です（1）。更新認定は原則12か月で、3〜36か月の範囲で設定でき（2・3）、要介護度が変わらない場合は48か月まで設定できます。区分変更の認定は原則6か月（3〜12か月）なので、4・5は誤りです。"},{"k":28,"n":18,"s":0,"a":[0,1,4],"q":"介護認定審査会について正しいものはどれか。3つ選べ。","c":["複数の市町村で共同設置することができる。","審査及び判定をするに当たって必要があると認めるときは、主治医意見書を作成した医師の意見を聴くことができる。","審査及び判定をするに当たって、審査対象者の家族の意見を聴くことはできない。","審査対象者が利用できるサービスの種類を指定する。","要介護状態の軽減又は悪化の防止のために必要な療養について、市町村に意見を述べることができる。"],"e":"介護認定審査会は複数の市町村で共同設置でき（1）、必要なら主治医や本人・家族などの意見を聴くことができ（2）、療養に関する意見を市町村に述べられます（5）。家族の意見も聴けるので3は誤りです。サービスの種類を指定するのは、審査会の意見にもとづいて市町村が行います（4）。"},{"k":28,"n":19,"s":0,"a":[0,1,2],"q":"介護サービス計画作成のための課題分析（アセスメント）に関する課題分析標準項目として正しいものはどれか。3つ選べ。","c":["健康状態","ADL","口腔内の状況","介護保険料","資産額"],"e":"課題分析標準項目は23項目で、基本情報に関する項目と、健康状態（1）、ADL（2）、IADL、認知機能や判断能力、コミュニケーション、口腔内の状況（3）、食事摂取、排泄などの課題分析に関する項目があります。介護保険料や資産額は標準項目に含まれません。"},{"k":28,"n":20,"s":0,"a":[1,2,3],"q":"指定居宅介護支援におけるサービス担当者会議について正しいものはどれか。3つ選べ。","c":["主治の医師の出席が必須である。","家庭内暴力がある場合には、必ずしも利用者及び家族の参加を求めるものではない。","指定居宅サービス等の担当者から、専門的な見地からの意見を求めるものとする。","テレビ電話装置等を活用して行うことができる。","会議の記録は、その完結の日から10年間保存しなければならない。"],"e":"サービス担当者会議では担当者から専門的な見地からの意見を求め（3）、テレビ電話装置等も活用できます（4）。家庭内暴力がある場合などは、利用者や家族の参加を必ずしも求めません（2）。主治医の出席は必須ではなく（1）、記録の保存期間は基準上2年です（自治体の条例で5年などと定める場合もあります）（5）。"},{"k":28,"n":21,"s":0,"a":[0,1,2],"q":"指定居宅介護支援等の事業の人員及び運営に関する基準第13条の具体的取扱方針のうち、介護支援専門員に係るものとして正しいものはどれか。3つ選べ。","c":["利用者の心身又は家族の状況等に応じ、継続的かつ計画的に指定居宅サービス等の利用が行われるようにしなければならない。","住民による自発的な活動によるサービス等の利用も居宅サービス計画上に位置付けるよう努めなければならない。","介護保険施設等から退院又は退所しようとする要介護者から依頼があった場合には、あらかじめ、居宅サービス計画の作成等の援助を行うものとする。","利用者が介護保険施設へ入院又は入所することが必要になった場合には、介護保険施設への紹介を市町村に依頼しなければならない。","居宅サービス計画に特定福祉用具販売を位置付ける場合にあっては、それが必要な理由を記載する必要はない。"],"e":"基準第13条では、継続的・計画的なサービス利用（1）、インフォーマルサービスの位置付けの努力（2）、退院・退所時の援助（3）などが定められています。施設への入所が必要な場合は、介護支援専門員自身が介護保険施設への紹介などを行います（4）。福祉用具貸与・特定福祉用具販売を位置付けるときは、必要な理由を居宅サービス計画に記載します（5）。"},{"k":28,"n":22,"s":0,"a":[0,2,4],"q":"介護予防・日常生活支援総合事業の基本チェックリストの質問項目として正しいものはどれか。3つ選べ。","c":["友人の家を訪ねていますか","自宅は持ち家ですか","椅子に座った状態から何もつかまらずに立ち上がっていますか","褥瘡はありますか","今日が何月何日かわからない時がありますか"],"e":"基本チェックリストは25項目で、生活機能全般、運動機能、栄養、口腔機能、閉じこもり、認知機能、うつに関する質問があります。「友人の家を訪ねていますか」（1）、「椅子に座った状態から何もつかまらずに立ち上がっていますか」（3）、「今日が何月何日かわからない時がありますか」（5）が含まれます。住居や褥瘡の質問はありません。"},{"k":28,"n":23,"s":0,"a":[0,1,2],"q":"介護老人保健施設における計画担当介護支援専門員の業務について正しいものはどれか。3つ選べ。","c":["入所者が居宅において日常生活を営むことができるかどうかについて、定期的に検討する。","入所者の退所に際し、居宅サービス計画の作成等の援助に資するため、居宅介護支援事業者に対して情報を提供する。","入所者及びその家族からの苦情の内容等を記録する。","入所者の処遇に支障がない場合であっても、当該介護老人保健施設の他の職務に従事することはできない。","従業者の管理、業務の実施状況の把握その他の管理を一元的に行う。"],"e":"計画担当介護支援専門員は、施設サービス計画の作成のほか、居宅で生活できるかの定期的な検討（1）、退所時の居宅介護支援事業者への情報提供（2）、苦情の内容の記録（3）などを行います。入所者の処遇に支障がなければ他の職務と兼務できます（4）。従業者の一元的な管理は管理者の役割です（5）。"},{"k":28,"n":24,"s":0,"a":[1,2],"q":"Ａさん（84歳、女性、要介護2）は一人暮らしをしており、近隣に住む長女が働きながらＡさんに支援を行っている。Ａさんは、長女の負担を軽減するため、短期入所療養介護を利用しようとして、長女を通じて居宅介護支援事業所の介護支援専門員に相談をした。相談内容は、Ａさんの収入が公的年金に限られ、それが低額であることから、利用料金を減額する方法がないかというものであった。この場合における介護支援専門員の対応として、より適切なものはどれか。2つ選べ。","c":["Ａさんが生活に困窮する者として、生活保護を直ちに申請するよう促す。","Ａさんの公的年金の受給状況について、改めて確認する。","費用負担やその軽減の仕組みについて説明する。","長女がより高い所得を得られるよう、ハローワークに相談することを強く勧める。","長女が同居して全面的に介護を行うことを勧める。"],"e":"まず公的年金の受給状況を改めて確認し（2）、特定入所者介護サービス費（補足給付）や高額介護サービス費など、費用負担と軽減の仕組みを説明します（3）。状況を確認せずに生活保護の申請を促すのは早すぎます（1）。長女の就労や同居を強く勧めるのは、相談の趣旨に合わず、本人や家族の自己決定を尊重していません（4・5）。"},{"k":28,"n":25,"s":0,"a":[0,2,4],"q":"Ａさん（80歳、女性、要介護3、認知症はない）は訪問介護を利用している。同居している長男から「母は自宅で暮らし続けることを望んでいるが、入浴や夜間の排泄に関する介護の負担が重くなって困っている」との相談があった。そのときの介護支援専門員の対応として、より適切なものはどれか。3つ選べ。","c":["Ａさんの意向を尊重するために、Ａさんと長男との話し合いの機会を設ける。","長男と相談し、特別養護老人ホームに入所するようＡさんを説得する。","夜間の排泄について、薬の影響はないか、Ａさんの同意を得てかかりつけの医師に意見を求める。","近所の認知症対応型共同生活介護に照会し、空室があれば、速やかに予約する。","Ａさんの希望を改めて確認したところ、他者との交流も望んでいたので、通所介護の利用を提案する。"],"e":"本人の意向を尊重するため、Ａさんと長男が話し合う機会を設け（1）、夜間の排泄に薬の影響がないかを本人の同意を得て医師に確認し（3）、本人の希望にそって通所介護を提案します（5）。本人は在宅を望んでいるので、施設入所を説得するのは不適切です（2）。認知症のないＡさんはグループホームの対象ではありません（4）。"},{"k":28,"n":26,"s":1,"a":[0,1,2],"q":"次の記述のうち、より適切なものはどれか。3つ選べ。","c":["サルコペニアとは、加齢に伴う筋力の低下や筋肉量が減少した状態をいう。","体重減少は、身体的フレイルの目安になる。","社会参加しやすい環境づくりは、社会的フレイルの予防になる。","オーラルフレイルとは、心理的認知的フレイルのことである。","フレイルになると、健康な状態に回復することはない。"],"e":"サルコペニアは加齢による筋肉量の減少と筋力の低下（1）、体重減少は身体的フレイルの目安の一つです（2）。社会参加しやすい環境は社会的フレイルの予防につながります（3）。オーラルフレイルは口の機能の衰えで、身体的フレイルの入口とされます（4）。フレイルは適切な対応で健康な状態に戻ることがあります（5）。"},{"k":28,"n":27,"s":1,"a":[0,3,4],"q":"次の記述のうち、より適切なものはどれか。3つ選べ。","c":["入浴は、全身の保清を図り、血液循環や新陳代謝を促進する。","口腔内を清掃する際は、義歯は外さない。","膀胱留置カテーテルの使用時は、蓄尿バッグを膀胱と同じ高さに固定する。","適切な移動補助具の導入は、介護負担の軽減につながる。","痛みやかゆみ、咳、呼吸困難、頻尿が睡眠障害の原因となることがある。"],"e":"入浴は保清と血液循環・新陳代謝の促進に役立ち（1）、適切な移動補助具は介護負担を軽くします（4）。痛みやかゆみ、咳、頻尿などは睡眠障害の原因になります（5）。口腔清掃では義歯を外して別に洗います（2）。蓄尿バッグは尿の逆流を防ぐため膀胱より低い位置に置きます（3）。"},{"k":28,"n":28,"s":1,"a":[0,2,3],"q":"褥瘡について適切なものはどれか。3つ選べ。","c":["感染を伴って敗血症の原因となることがある。","半座位や座位では、生じない。","低栄養は、発生要因の一つである。","排泄物による皮膚の湿潤が加わることで、より生じやすくなる。","入浴をさせてはならない。"],"e":"褥瘡は感染して敗血症の原因になることがあり（1）、低栄養（3）や排泄物による湿潤（4）は発生要因になります。半座位や座位でも仙骨部や坐骨部などに生じます（2）。入浴は皮膚を清潔にし血流をよくするので、禁止ではありません（5）。"},{"k":28,"n":29,"s":1,"a":[2,3,4],"q":"次の記述のうち、より適切なものはどれか。3つ選べ。","c":["リハビリテーションは、終末期にある者には行ってはならない。","要介護1の者は、介護予防通所リハビリテーションの対象となる。","退院後の訪問リハビリテーション計画の作成に当たっては、入院中のリハビリテーションの情報を把握する。","片麻痺のある者がベッドから車いすに移乗する場合には、車いすをその人の健側に置くとよい。","歩行障害に対するリハビリテーションでは、杖や装具の活用を検討する。"],"e":"退院後の計画には入院中のリハビリの情報を把握し（3）、片麻痺の人の移乗では車いすを健側に置き（4）、歩行障害には杖や装具の活用を検討します（5）。終末期にも苦痛の緩和や生活の質の維持のためにリハビリを行います（1）。介護予防通所リハビリは要支援者が対象で、要介護1の人は通所リハビリテーションを使います（2）。"},{"k":28,"n":30,"s":1,"a":[0,1],"q":"認知症やそのケアについて適切なものはどれか。2つ選べ。","c":["軽度認知障害（MCI）は、認知症に移行することがある。","記憶障害や見当識障害は、認知症の中核症状である。","パーソン・センタード・ケアとは、介護者本位で効率を優先して行うケアである。","認知症初期集中支援チームは、行方不明の認知症の人を捜索する仕組みである。","認知症カフェは、介護保険の給付対象のサービスである。"],"e":"MCIは認知症に移行することがあり（1）、記憶障害や見当識障害は中核症状です（2）。パーソン・センタード・ケアは本人中心のケアです（3）。認知症初期集中支援チームは初期の人を訪問して支援するチームで（4）、認知症カフェは地域支援事業などで行われる交流の場で、介護給付の対象ではありません（5）。"},{"k":28,"n":31,"s":1,"a":[0,1,2],"q":"次の記述のうち適切なものはどれか。3つ選べ。","c":["せん妄の発症の誘因の一つとして、入院や施設入所などの環境の変化がある。","高齢者では、薬剤によって精神症状を生じやすい。","統合失調症の症状の一つに、幻覚がある。","老年期のアルコール依存症では、認知症を合併することはない。","老年期うつ病では、妄想の症状が生じることはない。"],"e":"入院などの環境の変化はせん妄の誘因になり（1）、高齢者は薬剤で精神症状を生じやすく（2）、統合失調症には幻覚がみられます（3）。アルコール依存症は認知症を合併することがあります（4）。老年期うつ病では、心気妄想・罪業妄想・貧困妄想などがみられることがあります（5）。"},{"k":28,"n":32,"s":1,"a":[0,2,4],"q":"診断や治療について適切なものはどれか。3つ選べ。","c":["医学的な根拠に基づき行うことが重要である。","疾病の現在の状態のことを予後という。","検査は、患者の身体的負担も考慮して行う。","検査を行う際には、インフォームド・コンセントは不要である。","治療は、診断に基づき行うことが重要である。"],"e":"診断・治療は医学的な根拠にもとづいて行い（1）、検査は身体的な負担も考えて行い（3）、治療は診断にもとづいて行います（5）。予後は病気の今後の見通しのことです（2）。検査にもインフォームド・コンセント（説明と同意）が必要です（4）。"},{"k":28,"n":33,"s":1,"a":[0,1,3],"q":"栄養・食生活について適切なものはどれか。3つ選べ。","c":["体重減少は、低栄養の徴候の一つである。","食事の介護のためのアセスメントでは、摂食動作を確認する。","食事介助では、本人に頭部後屈の姿勢をとらせることが望ましい。","誤嚥性肺炎の予防のためには、口腔ケアが重要である。","薬の服用時間における食間とは、食事中に服用することである。"],"e":"体重減少は低栄養の徴候（1）、食事のアセスメントでは摂食動作を確認し（2）、誤嚥性肺炎の予防には口腔ケアが重要です（4）。食事介助では、誤嚥を防ぐため頭部を軽く前屈させます（3）。食間は食事と食事の間（食後約2時間）のことです（5）。"},{"k":28,"n":34,"s":1,"a":[0,3,4],"q":"次の記述のうち適切なものはどれか。3つ選べ。","c":["在宅医療では、医師、看護師、介護支援専門員など多職種の連携が重要である。","腹膜透析は、患者の自宅で行われることはない。","胃ろうがある場合には、原則として、入浴は禁止されている。","中心静脈栄養法は、点滴栄養剤を中心静脈に入れる方法である。","パルスオキシメーターは、血液中の酸素飽和度を測定する機器である。"],"e":"在宅医療では多職種の連携が重要で（1）、中心静脈栄養法は太い静脈に栄養剤を入れる方法（4）、パルスオキシメーターは酸素飽和度を測る機器です（5）。腹膜透析は自宅で行うことが多い治療です（2）。胃ろうがあっても入浴はできます（3）。"},{"k":28,"n":35,"s":1,"a":[0,1,2],"q":"感染症について適切なものはどれか。3つ選べ。","c":["エタノール濃度70％以上95％以下の消毒液は、新型コロナウイルスの消毒に有効である。","ノロウイルス感染者の吐物には、ノロウイルスが含まれていることがある。","高齢者に対する肺炎球菌ワクチンは、重症な肺炎の予防に有効である。","B型肝炎は、ワクチンで予防することはできない。","感染防護具であるエプロンやガウンは、節約のためできるだけ使い回しをする。"],"e":"70〜95％のエタノールは新型コロナウイルスに有効（1）、ノロウイルス感染者の吐物にはウイルスが含まれ（2）、肺炎球菌ワクチンは重症の肺炎の予防に有効です（3）。B型肝炎にはワクチンがあります（4）。エプロンやガウンは使い捨てを基本とし、使い回しはしません（5）。"},{"k":28,"n":36,"s":1,"a":[1,2,3],"q":"次の記述のうち適切なものはどれか。3つ選べ。","c":["経管栄養法で使用するカテーテルは、定期的な交換は不要である。","人工的に造設した便や尿の排泄口のことをストーマという。","気管切開を伴った人工呼吸療法では、気管切開部の管理が必要である。","患者の自宅で人工呼吸器を使用する場合は、災害時の対応方法を確認しておくことが重要である。","インスリンの自己注射をしていれば、低血糖は生じない。"],"e":"ストーマは人工的につくった便や尿の排泄口（2）、気管切開を伴う人工呼吸療法では切開部の管理が必要（3）、在宅人工呼吸器では停電など災害時の対応の確認が重要です（4）。経管栄養のカテーテルは定期的な交換が必要です（1）。インスリン注射では、量や食事の状況によって低血糖が起こることがあります（5）。"},{"k":28,"n":37,"s":1,"a":[1,2,4],"q":"次の記述のうち、より適切なものはどれか。3つ選べ。","c":["吐き気を訴える場合は、誤嚥を予防するために身体を仰向きにして寝かせる。","出血している傷口に対しては、清潔なタオルなどを当て、圧迫して止める方法がある。","転倒して頭部を打撲した後に両手足に力が入らない場合は、頸髄損傷の可能性がある。","高齢者が心筋梗塞を起こしている場合は、必ず強い胸痛がある。","手の甲の皮膚をつまみ上げて離したとき、すぐには元に戻らない場合は、脱水も疑う。"],"e":"出血は清潔なタオルなどで圧迫して止め（2）、頭部打撲後に両手足に力が入らないときは頸髄損傷を疑い（3）、手の甲の皮膚がすぐ戻らないときは脱水を疑います（5）。吐き気があるときは、吐いた物で窒息しないよう顔を横に向けるか側臥位にします（1）。高齢者の心筋梗塞は胸痛がはっきりしないこともあります（4）。"},{"k":28,"n":38,"s":1,"a":[2,3,4],"q":"次の記述のうち、より適切なものはどれか。3つ選べ。","c":["関節リウマチでは、症状の日内変動がないことが特徴の一つである。","パーキンソン病では、転倒しやすいため、運動療法は禁忌である。","大腿骨頸部骨折の最も多い受傷原因は、転倒である。","膝関節症による痛みや腫脹を抑えるために、定期的な運動が効果的である。","複数の疾患を治療している高齢者では、多剤服用による影響に注意する。"],"e":"大腿骨頸部骨折の主な原因は転倒（3）、変形性膝関節症には定期的な運動が効果的（4）、複数の病気を治療している高齢者は多剤服用（ポリファーマシー）に注意します（5）。関節リウマチは朝のこわばりなど日内変動が特徴です（1）。パーキンソン病では運動療法がすすめられます（2）。"},{"k":28,"n":39,"s":1,"a":[1,2,4],"q":"臨死期の徴候について、より適切なものはどれか。3つ選べ。","c":["規則正しいリズムの呼吸","意識レベルの低下","四肢冷感","尿量増加","喘鳴"],"e":"臨死期には、意識レベルの低下（2）、手足の冷え（3）、のどのゴロゴロ音（死前喘鳴）（5）などがみられます。呼吸は下顎呼吸やチェーンストークス呼吸など不規則になり（1）、尿量は減少します（4）。"},{"k":28,"n":40,"s":1,"a":[3,4],"q":"アドバンス・ケア・プランニング（ACP）について、より適切なものはどれか。2つ選べ。","c":["本人が死の直前になったときにのみ話し合う。","本人の考えよりも、家族の考えが優先される。","話合いは、一度だけ行えばよい。","話し合った内容は、文書にまとめておくことが望ましい。","認知症の人の意思を適切に反映できるよう、医療・ケアチームが支援する。"],"e":"ACPは、本人が望む医療やケアについて、元気なうちから家族や医療・ケアチームとくり返し話し合うプロセスです。話し合った内容は文書にまとめておくことが望ましく（4）、認知症の人の意思を反映できるようチームで支援します（5）。本人の意思が中心で、気持ちは変わるのでくり返し話し合います（1・2・3は誤り）。"},{"k":28,"n":41,"s":1,"a":[0,1,2],"q":"指定訪問看護について適切なものはどれか。3つ選べ。","c":["指定訪問看護ステーションには、作業療法士を配置することができる。","指定訪問看護ステーションには、看護職員を常勤換算で2.5人以上置かなければならない。","訪問看護計画書の作成に当たっては、利用者の同意を得なければならない。","介護老人保健施設の入所者にも、訪問看護を提供できる。","看護師は、薬剤の処方を行うことができる。"],"e":"訪問看護ステーションには理学療法士・作業療法士・言語聴覚士を置くことができ（1）、看護職員は常勤換算で2.5人以上必要で（2）、訪問看護計画書は利用者の同意を得て作成します（3）。介護老人保健施設の入所者は訪問看護の対象外です（4）。薬の処方は医師が行います（5）。"},{"k":28,"n":42,"s":1,"a":[0,1,3],"q":"次の記述のうち、より適切なものはどれか。3つ選べ。","c":["胃ろうから薬剤を注入する際には、錠剤であれば、粉砕や微温湯での溶解をしてよいか確認する。","薬の副作用によるふらつきで、転倒を起こすことがある。","介護職員は、服薬介助を行ってはならない。","服薬の状況について、お薬手帳により、処方情報を適切に共有することが重要である。","高齢者は腎機能が低下しているため、薬の副作用が減弱することが多い。"],"e":"錠剤を粉砕・溶解してよいかは事前に確認し（1）、副作用のふらつきで転倒することがあり（2）、お薬手帳で処方情報を共有することが大切です（4）。介護職員も一包化された内服薬の介助などはできます（3）。腎機能が低下すると薬が体内に残りやすく、副作用は強く出やすくなります（5）。"},{"k":28,"n":43,"s":1,"a":[0,3,4],"q":"指定通所リハビリテーションについて、より適切なものはどれか。3つ選べ。","c":["リハビリテーション会議は、利用者やその家族の参加が基本とされている。","既に居宅サービス計画が作成されている場合には、通所リハビリテーション計画は作成しなくてもよい。","個々の利用者の状態にかかわらず、全員が同一の内容で実施しなければならない。","利用定員について、運営規程に定めておかなければならない。","非常災害対策について、運営規程に定めておかなければならない。"],"e":"リハビリテーション会議は利用者や家族の参加が基本で（1）、利用定員（4）や非常災害対策（5）は運営規程に定めます。居宅サービス計画があっても通所リハビリテーション計画は作成します（2）。リハビリは利用者一人ひとりの状態に応じて行います（3）。"},{"k":28,"n":44,"s":1,"a":[0,2,4],"q":"指定看護小規模多機能型居宅介護について正しいものはどれか。3つ選べ。","c":["訪問看護と小規模多機能型居宅介護を組み合わせたサービスである。","事業者は、看護サービスを提供する場合は、1人の利用者について複数の医師から指示を受けなければならない。","要支援者は利用できない。","登録者の居宅サービス計画は、居宅介護支援事業所の介護支援専門員が作成する。","サテライト型ではない事業所の登録定員は、29人以下である。"],"e":"看護小規模多機能型居宅介護は訪問看護と小規模多機能型居宅介護を組み合わせたサービスで（1）、介護予防版がないため要支援者は利用できず（3）、登録定員は29人以下です（5）。看護サービスは主治医の指示を受けて行い、複数の医師からの指示は必要ありません（2）。居宅サービス計画は事業所の介護支援専門員が作成します（4）。"},{"k":28,"n":45,"s":1,"a":[1,3,4],"q":"介護医療院について、より適切なものはどれか。3つ選べ。","c":["要介護者が居宅において生活を営むことができるようにするための支援を行う施設と定義されている。","入所対象者には、病状が比較的安定期にあり、身体合併症を有する認知症高齢者も含まれる。","介護支援専門員を置かなくてよい。","入所者のためのレクリエーション行事を行うよう努める。","ユニットケアを行うユニット型もある。"],"e":"介護医療院は、長期の療養が必要な要介護者に、医学的管理のもとでの介護や日常生活の世話を行う施設です。身体合併症のある認知症高齢者も対象で（2）、レクリエーション行事を行うよう努め（4）、ユニット型もあります（5）。「居宅での生活を営めるよう支援する施設」は介護老人保健施設の定義です（1）。介護支援専門員は配置が必要です（3）。"},{"k":28,"n":46,"s":2,"a":[1,2,4],"q":"面接場面におけるコミュニケーション技術について、より適切なものはどれか。3つ選べ。","c":["「どのようなことでお困りですか」という質問は、クローズドクエスチョンである。","「なぜ」で始まる質問は、クライエントの戸惑いが増幅することが多いので、注意が必要である。","面接を開始する際には、面接の終了時間をクライエントと確認しておくことが望ましい。","観察には、非言語的メッセージを捉えることは含まれない。","共感とは、クライエントの立場であれば、どのような気持ちになるだろうか、と想像して感じ取ることである。"],"e":"「なぜ」の質問は責められているように感じさせることがあるので注意し（2）、面接の始めに終了時間を確認しておき（3）、共感はクライエントの立場に立って気持ちを感じ取ることです（5）。「どのようなことでお困りですか」は自由に答えられるオープンクエスチョンです（1）。観察には表情や態度などの非言語的メッセージを捉えることも含まれます（4）。"},{"k":28,"n":47,"s":2,"a":[0,2,4],"q":"ソーシャルワークに関する次の記述のうち、より適切なものはどれか。3つ選べ。","c":["ソーシャルワークは、人権を尊重し、生活課題を有する人々がつながりを実感できる社会への変革と社会的包摂の実現を目指している。","チームアプローチでは、それぞれの専門職の役割を曖昧にすることがよい。","アセスメントに当たっては、クライエントの家族関係や経済状況、地域の社会資源など多岐にわたる情報収集が必要である。","アセスメントシートを使用する際は、すべての項目を順番通りに聞かなければならない。","コンサルテーションとは、関連機関や関連領域の専門家との相談等により、援助者が専門的助言や示唆を受けることである。"],"e":"ソーシャルワークは人権の尊重と社会的包摂をめざし（1）、アセスメントでは家族関係や経済状況、地域資源など幅広い情報を集め（3）、コンサルテーションは他領域の専門家から助言を受けることです（5）。チームアプローチではそれぞれの役割を明確にします（2）。アセスメントシートは面接の流れに合わせて柔軟に使います（4）。"},{"k":28,"n":48,"s":2,"a":[0,1,4],"q":"ソーシャルワークにおける相談援助者の基本姿勢として、より適切なものはどれか。3つ選べ。","c":["クライエントに対していかなる差別もしない。","判断能力が低下しているクライエントであっても、自己決定を尊重して支援する。","クライエントから得た個人情報は、クライエントの同意を得ないで、近隣住民からの照会に応じて提供してよい。","支援計画では、短期・長期などの期間を設けることなく、目標を立てる。","クライエントが抱えている不安、ためらい、遠慮などに注意する。"],"e":"差別をしない（1）、判断能力が低下していても自己決定を尊重する（2）、不安やためらいに注意する（5）は相談援助の基本姿勢です。個人情報は同意なく第三者に提供してはいけません（3）。支援計画は短期・長期の期間を設けて目標を立てます（4）。"},{"k":28,"n":49,"s":2,"a":[1,3,4],"q":"ソーシャルワークにおける地域援助について、より適切なものはどれか。3つ選べ。","c":["専門家によって行われるため、地域住民の参加は必要ではない。","地域アセスメントの手法には、福祉施設への聞き取り調査が含まれる。","アドボカシーとは、地域に出向き潜在的なニーズを発見することである。","地域包括ケアシステムを構築するプロセスには、地域資源の発掘が含まれる。","高齢者の孤立死を防ぐため、見守りネットワークを構築することが重要である。"],"e":"地域アセスメントには福祉施設への聞き取りが含まれ（2）、地域包括ケアの構築には地域資源の発掘が含まれ（4）、孤立死を防ぐには見守りネットワークが重要です（5）。地域援助には住民の参加が欠かせません（1）。地域に出向いて潜在的なニーズを発見するのはアウトリーチで、アドボカシーは権利擁護・代弁です（3）。"},{"k":28,"n":50,"s":2,"a":[0,1,4],"q":"介護保険における訪問介護について正しいものはどれか。3つ選べ。","c":["訪問介護は、その利用者が可能な限りその居宅において、その有する能力に応じ自立した日常生活を営むことができるよう援助を行うものである。","利用者の同居家族等に障害や疾病がなくても、その他の事情により、家事が困難である場合には、生活援助を利用することができる。","事業所は、訪問回数が少ない利用者には、訪問介護計画を作成しなくてもよい。","事業所のサービス提供責任者には、特段の資格要件はない。","事業所のサービス提供責任者には、サービス担当者会議への出席等により、居宅介護支援事業者との連携を図ることが業務として位置付けられている。"],"e":"訪問介護は居宅での自立した生活を支える援助で（1）、同居家族に障害や疾病がなくても、やむを得ない事情で家事が困難なら生活援助を使えます（2）。サービス提供責任者の業務には居宅介護支援事業者との連携が含まれます（5）。訪問介護計画はすべての利用者に作成し（3）、サービス提供責任者は介護福祉士や実務者研修修了者などの要件があります（4）。"},{"k":28,"n":51,"s":2,"a":[0,1,3],"q":"介護保険における通所介護について正しいものはどれか。3つ選べ。","c":["通所介護の基本方針には、利用者の家族の身体的及び精神的負担の軽減を図ることが含まれる。","機能訓練指導員を1人以上配置しなければならない。","事業者は、事業所ごとに通常の事業の実施地域を定めなくてもよい。","事業者は、利用料以外に利用者が使用したおむつ代の支払いを受けることができる。","事業所の建物と利用者の居住建物が同一の場合、その建物に居住する者以外に、当該事業所を利用させてはならない。"],"e":"通所介護の基本方針には家族の負担軽減が含まれ（1）、機能訓練指導員を1人以上置き（2）、おむつ代は利用料とは別に受け取れます（4）。通常の事業の実施地域は運営規程に定めます（3）。同じ建物に住む人以外にもサービスを提供するよう努めなければなりません（5）。"},{"k":28,"n":52,"s":2,"a":[0,4],"q":"介護保険における訪問入浴介護について正しいものはどれか。2つ選べ。","c":["指定訪問入浴介護の基本方針には、居宅での入浴の援助を行うことによって、利用者の心身機能の維持を図ることが含まれる。","サービスの提供の責任者は、入浴介護に関する知識を有していなくてもよい。","サービス提供に使用する浴槽は、あらかじめ利用者が用意しなければならない。","事業所ごとに、医師を1人以上配置しなければならない。","事業者は、セクシュアルハラスメントにより、従業者の就業環境が害されないよう必要な措置を講じなければならない。"],"e":"訪問入浴介護は入浴の援助で心身機能の維持を図り（1）、事業者にはハラスメント防止の措置が義務づけられています（5）。サービス提供の責任者は入浴介護の知識や技術をもつ人です（2）。浴槽は事業者が持ち込みます（3）。配置するのは看護職員と介護職員で、医師は必要ありません（4）。"},{"k":28,"n":53,"s":2,"a":[1,2,3],"q":"介護保険における短期入所生活介護について正しいものはどれか。3つ選べ。","c":["短期入所生活介護計画は、利用期間にかかわらず、作成しなければならない。","居室については、日照、採光、換気等利用者の保健衛生、防災等について十分考慮しなければならない。","利用者20人未満の併設型の事業所の場合、介護職員は常勤でなくてもよい。","事業者は、利用者から理美容代の支払いを受けることができる。","事業者は、その利用者に対して、利用者の負担により、当該指定短期入所生活介護事業所の従業者以外の者による介護を受けさせることができる。"],"e":"居室は日照・採光・換気・防災などに配慮し（2）、利用者20人未満の併設型では介護職員は常勤でなくてもよく（3）、理美容代は受け取れます（4）。短期入所生活介護計画はおおむね4日以上継続して利用する場合に作成します（1）。利用者の負担で事業所の従業者以外の人に介護させることはできません（5）。"},{"k":28,"n":54,"s":2,"a":[1,2,3],"q":"介護保険における住宅改修について正しいものはどれか。3つ選べ。","c":["事前の支給申請に必要な「住宅改修が必要な理由書」は、原則として、被保険者本人が作成する。","取付工事の必要のないスロープによる段差の解消は、住宅改修費の支給対象とならない。","ポータブルトイレの設置は、住宅改修費の支給対象とならない。","浴室の床材を滑りにくいものに変更することは、住宅改修費の支給対象となる。","転居前の住宅について住宅改修費の支給を受けた場合、転居後の住宅については住宅改修費の支給を受けることができない。"],"e":"工事のいらないスロープは福祉用具貸与の対象で（2）、ポータブルトイレは特定福祉用具販売の対象なので住宅改修ではありません（3）。滑りにくい床材への変更は住宅改修の対象です（4）。理由書は介護支援専門員などが作成します（1）。転居した場合は、転居後の住宅で改めて支給を受けられます（5）。"},{"k":28,"n":55,"s":2,"a":[0,1,4],"q":"介護保険における認知症対応型通所介護について正しいものはどれか。3つ選べ。","c":["指定認知症対応型通所介護の基本方針には、利用者の社会的孤立感の解消が含まれる。","単独型・併設型指定認知症対応型通所介護事業所は、機能訓練室を備えなければならない。","単独型・併設型指定認知症対応型通所介護事業所の生活相談員は、介護支援専門員でなければならない。","若年性認知症の要介護者は、指定認知症対応型通所介護を利用することができない。","認知症対応型通所介護計画の作成後に居宅サービス計画が作成された場合は、当該認知症対応型通所介護計画を必要に応じて変更する。"],"e":"基本方針には社会的孤立感の解消が含まれ（1）、単独型・併設型は食堂と機能訓練室を備え（2）、居宅サービス計画が後から作られたら計画を必要に応じて変更します（5）。生活相談員に介護支援専門員の資格は求められません（3）。若年性認知症の要介護者も利用できます（4）。"},{"k":28,"n":56,"s":2,"a":[0,1,3],"q":"介護保険における小規模多機能型居宅介護について正しいものはどれか。3つ選べ。","c":["利用者の居宅又はサービスの拠点において、家庭的な環境と地域住民との交流の下で行わなければならない。","宿泊サービスでは、利用者1人につき1月当たりの利用日数の上限は定められていない。","宿泊サービスの利用者が1人であれば、夜間及び深夜の時間帯を通じて、夜勤や宿直を行う職員を置かないことができる。","通いサービスの利用者が登録定員に比べて著しく少ない状態が続くものであってはならない。","宿泊室については、宿泊専用の個室でなければならない。"],"e":"小規模多機能型居宅介護は家庭的な環境と地域住民との交流のもとで行い（1）、宿泊の利用日数に上限はなく（2）、通いの利用者が登録定員に比べて著しく少ない状態が続いてはいけません（4）。宿泊者がいる場合は夜勤・宿直の職員が必要です（3）。宿泊室はプライバシーが確保されていれば個室でなくてもかまいません（5）。"},{"k":28,"n":57,"s":2,"a":[0,2],"q":"指定介護老人福祉施設について正しいものはどれか。2つ選べ。","c":["入所者の意思及び人格を尊重し、常にその者の立場に立ってサービスを提供するように努めなければならない。","災害等のやむを得ない事情があっても、定員を超えて入所させることはできない。","指定介護福祉施設サービスを受ける必要性が高いと認められる入所申込者を優先的に入所させるよう努めなければならない。","入所者の入浴又は清拭の頻度の下限については、定めがない。","夜間には、常勤の介護職員を置くことは義務付けられていない。"],"e":"入所者の意思と人格を尊重し（1）、サービスを受ける必要性の高い人を優先して入所させるよう努めます（3）。災害などやむを得ない事情があれば定員を超えて入所させることができます（2）。入浴・清拭は1週間に2回以上と定められ（4）、夜間も常勤の介護職員を1人以上置く必要があります（5）。"},{"k":28,"n":58,"s":2,"a":[0,1,4],"q":"生活保護制度について正しいものはどれか。3つ選べ。","c":["すべて国民は、生活保護法の定める要件を満たす限り、保護を無差別平等に受けることができる。","保護は、原則として、世帯を単位として行われる。","介護施設入所者基本生活費は、住宅扶助として給付される。","介護扶助は、原則として、金銭給付により行われる。","被保護者の収入として認定されるものには、老齢基礎年金が含まれる。"],"e":"保護は要件を満たせば無差別平等に受けられ（1）、世帯単位で行われ（2）、老齢基礎年金は収入として認定されます（5）。介護施設入所者基本生活費は生活扶助です（3）。介護扶助は原則として現物給付で行われます（4）。"},{"k":28,"n":59,"s":2,"a":[0,3],"q":"成年後見制度について正しいものはどれか。2つ選べ。","c":["成年後見制度の理念の一つとして、成年被後見人等の自発的意思の尊重がある。","成年後見人の選任は、都道府県社会福祉協議会が行う。","成年後見人は、弁護士に限られる。","任意後見では、任意後見人の不正や権限濫用がないよう監督するために、任意後見監督人が選任される。","任意後見人の配偶者は、任意後見監督人となることができる。"],"e":"成年後見制度は自己決定（自発的意思）の尊重を理念の一つとし（1）、任意後見では家庭裁判所が任意後見監督人を選任して任意後見人を監督します（4）。成年後見人を選任するのは家庭裁判所で（2）、親族や社会福祉士、法人なども後見人になれます（3）。任意後見人の配偶者や直系血族、兄弟姉妹は任意後見監督人になれません（5）。"},{"k":28,"n":60,"s":2,"a":[0,2],"q":"高齢者虐待防止法について適切なものはどれか。2つ選べ。","c":["高齢者虐待には、養介護施設従事者等によるものが含まれる。","養護者の高齢者に対する著しい暴言は、身体的虐待に該当する。","高齢者を衰弱させるような養護者による長時間の放置は、著しく養護を怠ること（ネグレクト）に該当する。","介護支援専門員には、高齢者虐待の早期発見の役割は期待されていない。","都道府県は、養護者の負担を軽減するため、養護者の相談、指導及び助言その他の必要な措置を講じなければならない。"],"e":"高齢者虐待には養護者によるものと養介護施設従事者等によるものがあり（1）、長時間の放置はネグレクトにあたります（3）。著しい暴言は心理的虐待です（2）。介護支援専門員など高齢者の福祉にかかわる人には早期発見に努める義務があります（4）。養護者の負担軽減のための相談・指導・助言は市町村が行います（5）。"}];
+const KINFO={28:'第{だい}28回{かい}（令和{れいわ}7年度{ねんど}）'};
+function setKai(k){
+  set.kai=k;store('cm-set',set);
+  document.querySelectorAll('[data-kai]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.kai===k));
+  $('heroText').innerHTML=F(KINFO[k]+'の本番{ほんばん}の問題{もんだい}60問{もん}。選択肢{せんたくし}を選{えら}んで「答{こた}え合{あ}わせ」を押{お}すと、すぐに解説{かいせつ}が出{で}ます。');
+  for(const kk in DATA)for(const q of DATA[kk])QBY[q.id]=q;
+  Q=DATA[k]||[];
+  document.querySelectorAll('[data-mode]').forEach(b=>b.disabled=!Q.length);
+  renderHome();
+}
+document.querySelectorAll('[data-kai]').forEach(b=>b.onclick=()=>setKai(+b.dataset.kai));
+Promise.all([28].map(k=>Promise.resolve(EMBED).then(d=>{DATA[k]=d.map(x=>Object.assign(x,{id:'cm'+k+'-'+x.n}))}).catch(()=>{})))
+.then(()=>{if(!DATA[28])toast('問題{もんだい}データを読{よ}み込{こ}めませんでした。ページを開{ひら}き直{なお}してください');setKai(28)});
+setKai(set.kai);
+}
+</script>
+</body>
+</html>
